@@ -184,14 +184,14 @@ function Home() {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
           <SectionHead
             eyebrow="Featured builds"
-            title="Work across Next.js, WordPress & Drupal"
-            text="Explore selected builds from our 23 production platforms delivered worldwide."
+            title="Websites for businesses around the world"
+            text={`Explore ${projects.length} websites across business, retail and digital platforms.`}
           />
           <Link
             to="/portfolio"
             className="inline-flex items-center gap-2 text-sm font-bold text-primary hover:gap-3 transition-all self-start md:self-auto"
           >
-            Explore all 23 projects <ArrowRight className="size-4" />
+            Explore all {projects.length} projects <ArrowRight className="size-4" />
           </Link>
         </div>
         <div className="mb-8 flex flex-wrap gap-2">

@@ -15,17 +15,17 @@ import { cn } from "@/lib/utils";
 export const Route = createFileRoute("/portfolio")({
   head: () => ({
     meta: [
-      { title: "Portfolio: 23 Web Builds & 93 Graphic Designs â€” Softaculor" },
+      { title: `Portfolio: ${projects.length} Websites & ${graphicDesigns.length} Graphic Designs - Softaculor` },
       {
         name: "description",
         content:
-          "Explore Softaculor's complete portfolio: 23 production web applications in Next.js, WordPress, Drupal & PHP, plus 93 brand designs, logos, social media ads, packaging, and digital creatives.",
+          `Explore Softaculor's portfolio of ${projects.length} websites and ${graphicDesigns.length} graphic designs, logos, social media ads, packaging, and digital creatives.`,
       },
-      { property: "og:title", content: "Portfolio: 23 Web Builds & 93 Graphic Designs â€” Softaculor" },
+      { property: "og:title", content: `Portfolio: ${projects.length} Websites & ${graphicDesigns.length} Graphic Designs - Softaculor` },
       {
         property: "og:description",
         content:
-          "23 production web applications and 93 graphic designs, logos, ads, and packaging creatives shipped worldwide.",
+          `${projects.length} websites and ${graphicDesigns.length} graphic designs, logos, ads, and packaging creatives.`,
       },
       { property: "og:url", content: "/portfolio" },
     ],
@@ -35,10 +35,9 @@ export const Route = createFileRoute("/portfolio")({
 });
 
 const stats = [
-  { value: "23", label: "Web Builds" },
-  { value: "93", label: "Brand Designs" },
+  { value: String(projects.length), label: "Websites" },
+  { value: String(graphicDesigns.length), label: "Brand Designs" },
   { value: "30+", label: "Clients Worldwide" },
-  { value: "17", label: "Total Verticals" },
 ];
 
 function PortfolioPage() {
@@ -75,10 +74,10 @@ function PortfolioPage() {
     <>
       <PageHero
         eyebrow="Our Complete Showcase"
-        title="23 Web Platforms. 93 Brand Creatives."
-        intro="Explore our comprehensive body of work spanning full-stack web applications, e-commerce stores, custom CMS platforms, alongside 93 brand identity designs, logos, social media ad campaigns, packaging, and digital media."
+        title={`${projects.length} Websites. ${graphicDesigns.length} Brand Creatives.`}
+        intro={`Explore ${projects.length} websites across business, retail and digital platforms, alongside ${graphicDesigns.length} brand designs, logos, social media campaigns and packaging creatives.`}
       >
-        <div className="mt-12 grid grid-cols-2 gap-4 border-t border-white/10 pt-8 sm:grid-cols-4">
+        <div className="mt-12 grid grid-cols-2 gap-4 border-t border-white/10 pt-8 sm:grid-cols-3">
           {stats.map((s) => (
             <div key={s.label} className="text-left">
               <span className="block text-3xl font-extrabold text-primary sm:text-4xl">{s.value}</span>
@@ -174,7 +173,7 @@ function PortfolioPage() {
             <Search className="absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
             <input
               type="text"
-              placeholder={department === "web" ? "Search stack or title..." : "Search 93 designs..."}
+              placeholder={department === "web" ? "Search projects..." : "Search 93 designs..."}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               className="w-full rounded-full border border-border bg-card py-2 pl-10 pr-4 text-sm text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"

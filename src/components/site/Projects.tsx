@@ -25,9 +25,9 @@ export function ProjectCard({ project }: { project: (typeof projects)[number] })
             target="_blank"
             rel="noopener noreferrer"
             className="absolute top-4 right-4 inline-flex items-center gap-1.5 rounded-full bg-black/60 px-3 py-1.5 text-xs font-bold text-white backdrop-blur-md transition-all hover:bg-primary hover:text-white"
-            aria-label={`Visit live app for ${p.title}`}
+            aria-label={`Visit website for ${p.title}`}
           >
-            Live App <ExternalLink className="size-3" />
+            Visit Website <ExternalLink className="size-3" />
           </a>
         )}
         {p.featured && !p.link && (
