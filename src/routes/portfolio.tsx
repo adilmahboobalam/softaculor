@@ -9,19 +9,19 @@ import {
   type GraphicDesign,
 } from "@/lib/site";
 import { PageHero, CtaBand } from "@/components/site/Layout";
-import { ProjectGrid } from "./index";
+import { ProjectGrid } from "@/components/site/Projects";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/portfolio")({
   head: () => ({
     meta: [
-      { title: "Portfolio: 23 Web Builds & 93 Graphic Designs — Softaculor" },
+      { title: "Portfolio: 23 Web Builds & 93 Graphic Designs â€” Softaculor" },
       {
         name: "description",
         content:
           "Explore Softaculor's complete portfolio: 23 production web applications in Next.js, WordPress, Drupal & PHP, plus 93 brand designs, logos, social media ads, packaging, and digital creatives.",
       },
-      { property: "og:title", content: "Portfolio: 23 Web Builds & 93 Graphic Designs — Softaculor" },
+      { property: "og:title", content: "Portfolio: 23 Web Builds & 93 Graphic Designs â€” Softaculor" },
       {
         property: "og:description",
         content:
@@ -242,6 +242,7 @@ function GraphicDesignCard({
           src={design.image}
           alt={design.title}
           loading="lazy"
+          decoding="async"
           className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100 flex items-center justify-center">

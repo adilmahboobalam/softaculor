@@ -125,6 +125,20 @@
   animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
+/* A fixed-size gradient moves on the compositor rather than repainting the viewport. */
+.cursor-light {
+  width: 600px;
+  height: 600px;
+  opacity: 0;
+  background: radial-gradient(circle, rgba(7, 148, 254, 0.16), rgba(56, 189, 248, 0.05) 35%, transparent 70%);
+  will-change: transform;
+}
+@media (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .cursor-light { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html, .scroll-smooth { scroll-behavior: auto !important; }
+}
 /* Scroll reveal + page transitions */
 .reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); transition-delay: var(--d, 0ms); }
 .reveal.is-visible { opacity: 1; transform: none; }

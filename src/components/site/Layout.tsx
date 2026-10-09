@@ -168,14 +168,15 @@ export function Header() {
                           className="group/card overflow-hidden rounded-2xl border border-white/5 bg-white/[0.02] p-2 transition-all duration-300 hover:border-primary/40 hover:bg-white/[0.06] hover:shadow-lg"
                         >
                           <div className="overflow-hidden rounded-xl">
-                            <img
+                            {servicesOpen && <img
                               src={serviceImages[s.slug]}
                               alt={s.name}
                               loading="lazy"
                               width={912}
                               height={736}
                               className="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover/card:scale-105"
-                            />
+                              decoding="async"
+                            />}
                           </div>
                           <div className="flex items-start gap-3 p-3">
                             <s.icon className="mt-0.5 size-5 shrink-0 text-primary transition-transform duration-300 group-hover/card:scale-110" />
