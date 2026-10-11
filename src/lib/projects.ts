@@ -85,6 +85,36 @@ export const projects: Project[] = [
     link: "https://premierinnexpress.pk/",
   },
   {
+    slug: "bit-appliance-repair",
+    title: "Bit Appliance Repair",
+    category: "Business Websites",
+    summary:
+      "Appliance repair service website in Long Island, NY, featuring same-day service booking and repair requests.",
+    tags: ["Appliance Repair", "Services"],
+    image: "/images/projects/bit-appliance-repair.webp",
+    link: "https://bitappliancerepair.com/",
+  },
+  {
+    slug: "footytalent",
+    title: "FootyTalent",
+    category: "Platforms & Media",
+    summary:
+      "Global football player discovery platform connecting rising athletes with scouts, agents and clubs worldwide.",
+    tags: ["Football", "Sports Platform"],
+    image: "/images/projects/footytalent.webp",
+    link: "https://footytalent.com/",
+  },
+  {
+    slug: "haf-event-planner",
+    title: "HAF Event Planner",
+    category: "Business Websites",
+    summary:
+      "Event management and catering company website presenting bespoke weddings, corporate events and private gatherings.",
+    tags: ["Events", "Wedding & Corporate"],
+    image: "/images/projects/haf-event-planner.webp",
+    link: "https://hafeventplanner.com/",
+  },
+  {
     slug: "lizard-lounge",
     title: "Lizard Lounge",
     category: "Online Stores",

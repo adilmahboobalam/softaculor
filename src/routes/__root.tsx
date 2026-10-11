@@ -16,6 +16,7 @@ import { Header, Footer } from "../components/site/Layout";
 import { CursorLight } from "../components/site/CursorLight";
 import { useReveal } from "../components/site/useReveal";
 import { useRouterState } from "@tanstack/react-router";
+import { Toaster } from "../components/ui/sonner";
 
 function NotFoundComponent() {
   return (
@@ -149,6 +150,7 @@ function RootComponent() {
         <Outlet />
       </main>
       <Footer />
+      <Toaster position="top-right" richColors />
     </QueryClientProvider>
   );
 }
