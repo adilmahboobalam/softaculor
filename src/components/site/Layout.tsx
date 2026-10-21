@@ -38,7 +38,7 @@ export function ButtonLink({ to, children, variant = "primary", className }: { t
     outline: "border border-border text-foreground hover:border-primary hover:text-primary",
   }[variant];
   return (
-    <Link to={to} className={cn("inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-bold transition-all", v, className)}>
+    <Link to={to} className={cn("reveal-edge-sm inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-bold transition-all", v, className)}>
       {children}
     </Link>
   );
@@ -115,7 +115,7 @@ export function Header() {
             <Link
               to="/"
               onMouseEnter={closeServicesImmediately}
-              className="rounded-full px-3.5 py-1.5 text-white/80 transition-all hover:bg-white/10 hover:text-white"
+              className="reveal-edge-sm rounded-full px-3.5 py-1.5 text-white/80 transition-all hover:bg-white/10 hover:text-white"
               activeOptions={{ exact: true }}
               activeProps={{ className: "text-white bg-white/15" }}
             >
@@ -130,7 +130,7 @@ export function Header() {
                 to="/services"
                 onClick={closeServicesImmediately}
                 className={cn(
-                  "flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-white/80 transition-all hover:bg-white/10 hover:text-white",
+                  "reveal-edge-sm flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-white/80 transition-all hover:bg-white/10 hover:text-white",
                   servicesOpen && "bg-white/10 text-white"
                 )}
                 activeProps={{ className: "text-white bg-white/15" }}
@@ -165,7 +165,7 @@ export function Header() {
                           to="/services/$slug"
                           params={{ slug: s.slug }}
                           onClick={closeServicesImmediately}
-                          className="group/card overflow-hidden rounded-2xl border border-white/5 bg-white/[0.02] p-2 transition-all duration-300 hover:border-primary/40 hover:bg-white/[0.06] hover:shadow-lg"
+                          className="reveal-edge group/card overflow-hidden rounded-2xl border border-white/5 bg-white/[0.02] p-2 transition-all duration-300 hover:border-primary/40 hover:bg-white/[0.06] hover:shadow-lg"
                         >
                           <div className="overflow-hidden rounded-xl">
                             {servicesOpen && <img
@@ -213,7 +213,7 @@ export function Header() {
                 key={n.to}
                 to={n.to}
                 onMouseEnter={closeServicesImmediately}
-                className="rounded-full px-3.5 py-1.5 text-white/80 transition-all hover:bg-white/10 hover:text-white"
+                className="reveal-edge-sm rounded-full px-3.5 py-1.5 text-white/80 transition-all hover:bg-white/10 hover:text-white"
                 activeProps={{ className: "text-white bg-white/15" }}
               >
                 {n.label}
@@ -418,7 +418,7 @@ export function FaqList({ items }: { items: { q: string; a: string }[] }) {
   return (
     <div className="divide-y rounded-2xl border bg-card">
       {items.map((f) => (
-        <details key={f.q} className="group p-6">
+        <details key={f.q} className="reveal-edge group p-6">
           <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-bold">
             {f.q}
             <Plus className="size-5 shrink-0 text-primary transition-transform group-open:rotate-45" />

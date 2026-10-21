@@ -148,7 +148,7 @@ function Home() {
 
       <section className="container-x grid gap-6 py-20 sm:grid-cols-2 lg:grid-cols-4">
         {values.map((v) => (
-          <div key={v.title}>
+          <div key={v.title} className="reveal-edge rounded-2xl border border-border/70 bg-card p-6 transition-all hover:shadow-card hover:-translate-y-1">
             <v.icon className="size-7 text-primary" />
             <h3 className="mt-4 font-bold">{v.title}</h3>
             <p className="mt-2 text-sm text-muted-foreground">{v.text}</p>
@@ -162,7 +162,7 @@ function Home() {
           <div className="grid gap-6 md:grid-cols-2">
             {services.map((s, i) => (
               <Link key={s.slug} to="/services/$slug" params={{ slug: s.slug }}
-                className={cn("group relative overflow-hidden rounded-3xl border p-8 transition-all hover:-translate-y-1 hover:shadow-card",
+                className={cn("reveal-edge group relative overflow-hidden rounded-3xl border p-8 transition-all hover:-translate-y-1 hover:shadow-card",
                   i === 0 ? "bg-navy-gradient text-navy-foreground" : "bg-card")}>
                 <span className="text-sm font-bold text-primary">0{i + 1}</span>
                 <s.icon className="mt-6 size-10 text-primary" />
@@ -200,7 +200,7 @@ function Home() {
               key={c}
               onClick={() => setFilter(c)}
               className={cn(
-                "rounded-full border px-4 py-2 text-sm font-semibold transition-all",
+                "reveal-edge-sm rounded-full border px-4 py-2 text-sm font-semibold transition-all cursor-pointer",
                 filter === c
                   ? "border-primary bg-primary text-primary-foreground shadow-glow"
                   : "border-border bg-card hover:border-primary/50 text-foreground"
@@ -219,7 +219,7 @@ function Home() {
           <h2 className="mt-3 max-w-xl text-3xl font-extrabold md:text-5xl">A clear path from idea to results</h2>
           <div className="mt-14 grid gap-10 md:grid-cols-4">
             {steps.map(([t, d], i) => (
-              <div key={t} className="border-t border-navy-foreground/15 pt-6">
+              <div key={t} className="reveal-edge rounded-2xl border border-navy-foreground/15 bg-white/[0.02] p-6 transition-all hover:bg-white/[0.04]">
                 <span className="text-4xl font-extrabold text-primary">0{i + 1}</span>
                 <h3 className="mt-3 text-xl font-bold">{t}</h3>
                 <p className="mt-2 text-sm text-navy-muted">{d}</p>
@@ -233,7 +233,7 @@ function Home() {
         <SectionHead eyebrow="Why Softaculor" title="Thoughtful work, clearly communicated." text="We don't promise miracles. We promise careful execution and honest advice." />
         <ul className="space-y-4">
           {["Thoughtful execution on every detail", "Clear, regular communication", "Consistent brand presentation", "Responsive design across every device", "Performance awareness from the first line of code"].map((t) => (
-            <li key={t} className="flex items-center gap-4 rounded-2xl border bg-card p-5 font-semibold">
+            <li key={t} className="reveal-edge flex items-center gap-4 rounded-2xl border bg-card p-5 font-semibold transition-all hover:shadow-sm">
               <span className="grid size-8 place-items-center rounded-full bg-accent text-primary"><Check className="size-4" /></span>{t}
             </li>
           ))}

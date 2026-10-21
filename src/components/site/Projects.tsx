@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 export function ProjectCard({ project }: { project: (typeof projects)[number] }) {
   const p = project;
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-3xl border border-border bg-card transition-all duration-300 hover:-translate-y-1.5 hover:border-primary/40 hover:shadow-card">
+    <article className="reveal-edge group flex h-full flex-col overflow-hidden rounded-3xl border border-border bg-card transition-all duration-300 hover:-translate-y-1.5 hover:border-primary/40 hover:shadow-card">
       <div className="relative aspect-[16/10] overflow-hidden bg-muted">
         <img
           src={p.image}
@@ -176,7 +176,7 @@ export function ProjectSlider({ items }: { items: typeof projects }) {
             disabled={!canScrollLeft}
             aria-label="Previous project"
             className={cn(
-              "flex size-11 items-center justify-center rounded-full border border-border bg-card transition-all shadow-sm",
+              "reveal-edge-sm flex size-11 items-center justify-center rounded-full border border-border bg-card transition-all shadow-sm",
               canScrollLeft
                 ? "hover:border-primary hover:text-primary hover:bg-accent/40 active:scale-95 text-foreground cursor-pointer"
                 : "opacity-40 cursor-not-allowed text-muted-foreground",
@@ -189,7 +189,7 @@ export function ProjectSlider({ items }: { items: typeof projects }) {
             disabled={!canScrollRight}
             aria-label="Next project"
             className={cn(
-              "flex size-11 items-center justify-center rounded-full border border-border bg-card transition-all shadow-sm",
+              "reveal-edge-sm flex size-11 items-center justify-center rounded-full border border-border bg-card transition-all shadow-sm",
               canScrollRight
                 ? "hover:border-primary hover:text-primary hover:bg-accent/40 active:scale-95 text-foreground cursor-pointer"
                 : "opacity-40 cursor-not-allowed text-muted-foreground",

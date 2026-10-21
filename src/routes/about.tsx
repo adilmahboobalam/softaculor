@@ -29,7 +29,7 @@ function About() {
       <section className="bg-surface py-24">
         <div className="container-x grid gap-6 md:grid-cols-3">
           {[["Honesty", "No inflated promises — just realistic plans and clear reporting."], ["Craft", "Attention to detail in every pixel and line of code."], ["Partnership", "We work alongside you, not just for you."]].map(([t, d]) => (
-            <div key={t} className="rounded-3xl border bg-card p-8"><h3 className="text-xl font-bold">{t}</h3><p className="mt-2 text-muted-foreground">{d}</p></div>
+            <div key={t} className="reveal-edge rounded-3xl border bg-card p-8 transition-all hover:shadow-card hover:-translate-y-1"><h3 className="text-xl font-bold">{t}</h3><p className="mt-2 text-muted-foreground">{d}</p></div>
           ))}
         </div>
       </section>

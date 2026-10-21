@@ -99,7 +99,7 @@ function PortfolioPage() {
                 setSearchQuery("");
               }}
               className={cn(
-                "inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs sm:text-sm font-bold transition-all cursor-pointer",
+                "reveal-edge-sm inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs sm:text-sm font-bold transition-all cursor-pointer",
                 department === "web"
                   ? "bg-primary text-primary-foreground shadow-glow"
                   : "text-muted-foreground hover:text-foreground"
@@ -113,7 +113,7 @@ function PortfolioPage() {
                 setSearchQuery("");
               }}
               className={cn(
-                "inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs sm:text-sm font-bold transition-all cursor-pointer",
+                "reveal-edge-sm inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs sm:text-sm font-bold transition-all cursor-pointer",
                 department === "design"
                   ? "bg-primary text-primary-foreground shadow-glow"
                   : "text-muted-foreground hover:text-foreground"
@@ -136,7 +136,7 @@ function PortfolioPage() {
                     key={c}
                     onClick={() => setActiveWebCategory(c)}
                     className={cn(
-                      "rounded-full border px-4 py-2 text-xs sm:text-sm font-semibold transition-all cursor-pointer",
+                      "reveal-edge-sm rounded-full border px-4 py-2 text-xs sm:text-sm font-semibold transition-all cursor-pointer",
                       activeWebCategory === c
                         ? "border-primary bg-primary text-primary-foreground shadow-glow"
                         : "border-border bg-card text-foreground hover:border-primary/50"
@@ -155,7 +155,7 @@ function PortfolioPage() {
                     key={c}
                     onClick={() => setActiveDesignCategory(c)}
                     className={cn(
-                      "rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-all cursor-pointer",
+                      "reveal-edge-sm rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-all cursor-pointer",
                       activeDesignCategory === c
                         ? "border-primary bg-primary text-primary-foreground shadow-glow"
                         : "border-border bg-card text-foreground hover:border-primary/50"
@@ -234,7 +234,7 @@ function GraphicDesignCard({
   return (
     <article
       onClick={() => onSelect(design)}
-      className="group relative flex flex-col overflow-hidden rounded-2xl border border-border bg-card transition-all duration-300 hover:-translate-y-1.5 hover:border-primary/40 hover:shadow-card cursor-pointer"
+      className="reveal-edge group relative flex flex-col overflow-hidden rounded-2xl border border-border bg-card transition-all duration-300 hover:-translate-y-1.5 hover:border-primary/40 hover:shadow-card cursor-pointer"
     >
       <div className="relative aspect-square overflow-hidden bg-muted flex items-center justify-center">
         <img

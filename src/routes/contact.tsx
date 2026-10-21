@@ -95,7 +95,7 @@ function Contact() {
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4 mb-16">
           <a
             href={`tel:${contactInfo.phoneInternational}`}
-            className="group flex flex-col p-6 rounded-3xl border border-border bg-card transition-all hover:-translate-y-1 hover:border-primary/50 hover:shadow-card"
+            className="reveal-edge group flex flex-col p-6 rounded-3xl border border-border bg-card transition-all hover:-translate-y-1 hover:border-primary/50 hover:shadow-card"
           >
             <div className="flex size-12 items-center justify-center rounded-2xl bg-primary/10 text-primary group-hover:bg-primary group-hover:text-white transition-colors">
               <Phone className="size-5" />
@@ -109,7 +109,7 @@ function Contact() {
 
           <a
             href={`mailto:${contactInfo.email}`}
-            className="group flex flex-col p-6 rounded-3xl border border-border bg-card transition-all hover:-translate-y-1 hover:border-primary/50 hover:shadow-card"
+            className="reveal-edge group flex flex-col p-6 rounded-3xl border border-border bg-card transition-all hover:-translate-y-1 hover:border-primary/50 hover:shadow-card"
           >
             <div className="flex size-12 items-center justify-center rounded-2xl bg-primary/10 text-primary group-hover:bg-primary group-hover:text-white transition-colors">
               <Mail className="size-5" />
@@ -125,7 +125,7 @@ function Contact() {
             href={contactInfo.whatsappLink}
             target="_blank"
             rel="noopener noreferrer"
-            className="group flex flex-col p-6 rounded-3xl border border-border bg-card transition-all hover:-translate-y-1 hover:border-primary/50 hover:shadow-card"
+            className="reveal-edge group flex flex-col p-6 rounded-3xl border border-border bg-card transition-all hover:-translate-y-1 hover:border-primary/50 hover:shadow-card"
           >
             <div className="flex size-12 items-center justify-center rounded-2xl bg-emerald-500/10 text-emerald-500 group-hover:bg-emerald-500 group-hover:text-white transition-colors">
               <MessageSquare className="size-5" />
@@ -137,7 +137,7 @@ function Contact() {
             <span className="mt-2 text-xs text-muted-foreground">Instant chat &amp; file sharing</span>
           </a>
 
-          <div className="flex flex-col p-6 rounded-3xl border border-border bg-card">
+          <div className="reveal-edge flex flex-col p-6 rounded-3xl border border-border bg-card transition-all hover:shadow-card hover:-translate-y-1">
             <div className="flex size-12 items-center justify-center rounded-2xl bg-primary/10 text-primary">
               <MapPin className="size-5" />
             </div>
@@ -159,21 +159,21 @@ function Contact() {
               </p>
             </div>
             <ol className="space-y-4">
-              <li className="flex gap-4 p-4 rounded-2xl border border-border bg-card">
+              <li className="reveal-edge flex gap-4 p-4 rounded-2xl border border-border bg-card transition-all hover:shadow-sm">
                 <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary font-bold text-sm">1</span>
                 <div>
                   <h4 className="font-bold text-foreground text-sm">Requirements Review</h4>
                   <p className="mt-0.5 text-xs text-muted-foreground">We analyze your goals, technical scope, and design references.</p>
                 </div>
               </li>
-              <li className="flex gap-4 p-4 rounded-2xl border border-border bg-card">
+              <li className="reveal-edge flex gap-4 p-4 rounded-2xl border border-border bg-card transition-all hover:shadow-sm">
                 <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary font-bold text-sm">2</span>
                 <div>
                   <h4 className="font-bold text-foreground text-sm">Discovery Consultation</h4>
                   <p className="mt-0.5 text-xs text-muted-foreground">A 15-minute phone or WhatsApp call to align on priorities and timelines.</p>
                 </div>
               </li>
-              <li className="flex gap-4 p-4 rounded-2xl border border-border bg-card">
+              <li className="reveal-edge flex gap-4 p-4 rounded-2xl border border-border bg-card transition-all hover:shadow-sm">
                 <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary font-bold text-sm">3</span>
                 <div>
                   <h4 className="font-bold text-foreground text-sm">Custom Proposal &amp; Roadmap</h4>
@@ -204,7 +204,7 @@ function Contact() {
               </button>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} className="grid gap-4 rounded-3xl border border-border bg-card p-6 sm:p-8 shadow-card sm:grid-cols-2">
+            <form onSubmit={handleSubmit} className="reveal-edge grid gap-4 rounded-3xl border border-border bg-card p-6 sm:p-8 shadow-card sm:grid-cols-2">
               {/* Bot protection honeypot */}
               <input type="text" name="_honey" className="hidden" tabIndex={-1} autoComplete="off" />
 
@@ -286,7 +286,7 @@ function Contact() {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3.5 text-sm font-bold text-primary-foreground shadow-glow transition hover:-translate-y-0.5 sm:col-span-2 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed disabled:transform-none"
+                className="reveal-edge-sm inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3.5 text-sm font-bold text-primary-foreground shadow-glow transition hover:-translate-y-0.5 sm:col-span-2 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed disabled:transform-none"
               >
                 {isSubmitting ? (
                   <>

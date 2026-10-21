@@ -238,7 +238,7 @@ function BlogPostDetail() {
                 key={r.slug}
                 to="/blog/$slug"
                 params={{ slug: r.slug }}
-                className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-card p-6 transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-card"
+                className="reveal-edge group flex flex-col overflow-hidden rounded-2xl border border-border bg-card p-6 transition-all hover:-translate-y-1 hover:border-primary/40 hover:shadow-card"
               >
                 <span className="text-xs font-bold uppercase tracking-wider text-primary">
                   {r.category}

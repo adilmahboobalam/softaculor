@@ -13,7 +13,7 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Header, Footer } from "../components/site/Layout";
-import { CursorLight } from "../components/site/CursorLight";
+import { ProximityReveal } from "../components/site/ProximityReveal";
 import { useReveal } from "../components/site/useReveal";
 import { useRouterState } from "@tanstack/react-router";
 import { Toaster } from "../components/ui/sonner";
@@ -144,7 +144,7 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <CursorLight />
+      <ProximityReveal />
       <Header />
       <main key={pathname} className="page-enter">
         <Outlet />

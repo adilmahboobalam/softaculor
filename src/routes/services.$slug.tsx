@@ -52,7 +52,7 @@ function ServicePage() {
         <SectionHead eyebrow="Deliverables" title="What's included" />
         <ul className="grid gap-3 sm:grid-cols-2">
           {s.deliverables.map((d) => (
-            <li key={d} className="flex items-center gap-3 rounded-2xl border bg-card p-4 font-semibold"><Check className="size-5 text-primary" />{d}</li>
+            <li key={d} className="reveal-edge flex items-center gap-3 rounded-2xl border bg-card p-4 font-semibold transition-all hover:shadow-sm"><Check className="size-5 text-primary" />{d}</li>
           ))}
         </ul>
       </section>
@@ -61,7 +61,7 @@ function ServicePage() {
           <SectionHead eyebrow="Benefits" title="Why it matters" />
           <div className="grid gap-6 md:grid-cols-3">
             {s.benefits.map((b) => (
-              <div key={b.title} className="rounded-3xl border bg-card p-8">
+              <div key={b.title} className="reveal-edge rounded-3xl border bg-card p-8 transition-all hover:shadow-card hover:-translate-y-1">
                 <s.icon className="size-8 text-primary" />
                 <h3 className="mt-5 text-xl font-bold">{b.title}</h3>
                 <p className="mt-2 text-muted-foreground">{b.text}</p>
@@ -90,7 +90,7 @@ function ServicePage() {
             {graphicDesigns.slice(0, 12).map((d) => (
               <div
                 key={d.id}
-                className="group overflow-hidden rounded-2xl border border-border bg-card transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-card"
+                className="reveal-edge group overflow-hidden rounded-2xl border border-border bg-card transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-card"
               >
                 <div className="relative aspect-square overflow-hidden bg-muted">
                   <img

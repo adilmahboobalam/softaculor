@@ -1,6 +1,6 @@
 import { render, fireEvent, cleanup } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { CursorLight } from "@/components/site/CursorLight";
+import { ProximityReveal } from "@/components/site/ProximityReveal";
 import { useReveal } from "@/components/site/useReveal";
 
 afterEach(() => {
@@ -24,7 +24,7 @@ describe("Performance effects", () => {
     const cancel = vi.fn();
     vi.stubGlobal("requestAnimationFrame", request);
     vi.stubGlobal("cancelAnimationFrame", cancel);
-    const view = render(<CursorLight />);
+    const view = render(<ProximityReveal />);
     fireEvent.pointerMove(window, { clientX: 100, clientY: 100 });
     fireEvent.pointerMove(window, { clientX: 200, clientY: 200 });
     expect(request).toHaveBeenCalledTimes(1);

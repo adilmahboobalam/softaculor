@@ -24,7 +24,7 @@ function ServicesPage() {
       <section className="container-x py-24">
         <div className="grid gap-6 md:grid-cols-2">
           {services.map((s, i) => (
-            <Link key={s.slug} to="/services/$slug" params={{ slug: s.slug }} className="group rounded-3xl border bg-card p-8 transition-all hover:-translate-y-1 hover:shadow-card">
+            <Link key={s.slug} to="/services/$slug" params={{ slug: s.slug }} className="reveal-edge group rounded-3xl border bg-card p-8 transition-all hover:-translate-y-1 hover:shadow-card">
               <span className="text-sm font-bold text-primary">0{i + 1}</span>
               <s.icon className="mt-5 size-10 text-primary transition-transform group-hover:scale-110" />
               <h2 className="mt-5 text-2xl font-extrabold">{s.name}</h2>
