@@ -11,6 +11,39 @@ export const contactInfo = {
   whatsappLink: "https://wa.me/923019736269",
 };
 
+export const socialLinks = [
+  {
+    name: "LinkedIn",
+    href: "https://www.linkedin.com/company/softaculor",
+    label: "Follow Softaculor on LinkedIn",
+    platform: "linkedin",
+  },
+  {
+    name: "Facebook",
+    href: "https://www.facebook.com/softaculor",
+    label: "Follow Softaculor on Facebook",
+    platform: "facebook",
+  },
+  {
+    name: "Instagram",
+    href: "https://www.instagram.com/softaculor",
+    label: "Follow Softaculor on Instagram",
+    platform: "instagram",
+  },
+  {
+    name: "GitHub",
+    href: "https://github.com/softaculor",
+    label: "Explore Softaculor on GitHub",
+    platform: "github",
+  },
+  {
+    name: "X (Twitter)",
+    href: "https://x.com/softaculor",
+    label: "Follow Softaculor on X",
+    platform: "twitter",
+  },
+];
+
 export type Service = {
   slug: "web-development" | "seo" | "graphic-design" | "meta-ads";
   name: string;

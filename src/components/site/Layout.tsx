@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState, useRef, type ReactNode } from "react";
-import { ChevronDown, Menu, X, ArrowRight, Plus, Phone, Mail, MapPin } from "lucide-react";
-import { announcement, services, contactInfo } from "@/lib/site";
+import { ChevronDown, Menu, X, ArrowRight, Plus, Phone, Mail, MapPin, Linkedin, Facebook, Instagram, Github, Twitter, MessageCircle } from "lucide-react";
+import { announcement, services, contactInfo, socialLinks } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import imgWeb from "@/assets/service-web-development.jpg";
 import imgSeo from "@/assets/service-seo.jpg";
@@ -319,6 +319,45 @@ export function Footer() {
               </a>
             </div>
           </div>
+
+          <div className="mt-6 pt-5 border-t border-white/10">
+            <p className="text-xs font-bold uppercase tracking-wider text-white mb-3">Connect With Us</p>
+            <div className="flex flex-wrap items-center gap-2">
+              {socialLinks.map((s) => {
+                const iconMap: Record<string, typeof Linkedin> = {
+                  linkedin: Linkedin,
+                  facebook: Facebook,
+                  instagram: Instagram,
+                  github: Github,
+                  twitter: Twitter,
+                };
+                const Icon = iconMap[s.platform] || Linkedin;
+                return (
+                  <a
+                    key={s.name}
+                    href={s.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={s.label}
+                    title={s.label}
+                    className="reveal-edge-sm flex size-9 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-navy-muted transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/60 hover:bg-white/15 hover:text-white"
+                  >
+                    <Icon className="size-4" />
+                  </a>
+                );
+              })}
+              <a
+                href={contactInfo.whatsappLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Direct WhatsApp Message"
+                title="Chat with Softaculor on WhatsApp"
+                className="reveal-edge-sm flex size-9 items-center justify-center rounded-xl border border-emerald-500/25 bg-emerald-500/10 text-emerald-400 transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-400 hover:bg-emerald-500/20 hover:text-emerald-300"
+              >
+                <MessageCircle className="size-4" />
+              </a>
+            </div>
+          </div>
         </div>
 
         <div>
@@ -374,8 +413,21 @@ export function Footer() {
         </div>
       </div>
 
-      <div className="container-x flex flex-col sm:flex-row items-center justify-between border-t border-white/10 py-6 text-xs text-navy-muted gap-4">
+      <div className="container-x flex flex-col md:flex-row items-center justify-between border-t border-white/10 py-6 text-xs text-navy-muted gap-4">
         <div>© {new Date().getFullYear()} Softaculor. All rights reserved. Lahore, Pakistan.</div>
+        <div className="flex flex-wrap items-center justify-center gap-4 text-navy-muted">
+          {socialLinks.map((s) => (
+            <a
+              key={s.name}
+              href={s.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-white transition-colors"
+            >
+              {s.name}
+            </a>
+          ))}
+        </div>
         <div className="flex items-center gap-4">
           <a href={`mailto:${contactInfo.email}`} className="hover:text-white transition-colors">
             {contactInfo.email}
