@@ -861,6 +861,49 @@ function TermsAndConditionsPage() {
           </div>
         ),
       },
+      {
+        id: "section-18",
+        number: "18",
+        title: "Partner Program, Commission & Payout Terms",
+        badge: "Partner Agreement",
+        icon: Sparkles,
+        summary:
+          "Binding terms governing partner project submissions, commission calculation, approval lifecycle, withdrawal thresholds, and account conduct.",
+        content: (
+          <div className="space-y-4 text-muted-foreground leading-relaxed">
+            <p>
+              Participation in the <strong className="text-foreground">Softaculor Partner Program</strong> is
+              subject to the following commission, verification, and payout terms:
+            </p>
+            <ul className="list-disc pl-5 space-y-2">
+              <li>
+                <strong className="text-foreground">Client Consent &amp; Authentic Leads:</strong> Partners must
+                have explicit client consent before submitting client contact details and project briefs. Duplicate,
+                spam, or fraudulent submissions will be declined and may result in account restriction or suspension.
+              </li>
+              <li>
+                <strong className="text-foreground">Commission Lifecycle:</strong> Commissions are calculated based
+                on the applicable global, service-specific, or partner-custom rate configured by Softaculor.
+                Submitting or approving a project does not automatically make commission withdrawable. Commissions
+                follow the lifecycle: <em>Project Submitted → Project Approved → Project Completed → Commission
+                Approved → Available for Withdrawal → Withdrawal Requested → Paid</em>.
+              </li>
+              <li>
+                <strong className="text-foreground">Withdrawals &amp; Minimum Threshold:</strong> Partners may
+                request withdrawals from their Available Balance once they meet the configured minimum withdrawal
+                amount using enabled payout methods. Requested funds are reserved during review and released back
+                if a request is rejected. Payouts are only finalized when marked Paid by an authorized Softaculor
+                Finance Administrator with a verified payment reference.
+              </li>
+              <li>
+                <strong className="text-foreground">Account Status &amp; Enforcement:</strong> Softaculor reserves
+                the right to restrict or suspend partner accounts for policy violations, unauthorized claims, or
+                breaches of confidentiality.
+              </li>
+            </ul>
+          </div>
+        ),
+      },
     ],
     []
   );

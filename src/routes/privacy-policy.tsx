@@ -654,6 +654,54 @@ function PrivacyPolicyPage() {
           </div>
         ),
       },
+      {
+        id: "section-16",
+        number: "16",
+        title: "Partner Program, Commission & Withdrawal Data Privacy",
+        badge: "Partner Portal",
+        icon: Key,
+        summary:
+          "How we collect, process, store, and protect partner account details, referred client project briefs, commission ledgers, and payout records.",
+        content: (
+          <div className="space-y-4 text-muted-foreground leading-relaxed">
+            <p>
+              When you register for and use the <strong className="text-foreground">Softaculor Partner Portal</strong>,
+              we process additional categories of information strictly necessary to operate our partner referral,
+              project tracking, and commission payout program:
+            </p>
+            <ul className="list-disc pl-5 space-y-2">
+              <li>
+                <strong className="text-foreground">Information We Collect:</strong> Full name, email address,
+                phone / WhatsApp number, country, city, optional physical address, referral code, profile picture,
+                and acceptance timestamps for our Privacy Policy and Terms &amp; Conditions.
+              </li>
+              <li>
+                <strong className="text-foreground">How Project Information Is Processed:</strong> When you submit
+                a client project, we collect client contact details (name, email, phone/WhatsApp, country), project
+                requirements, estimated value, and uploaded attachments. You confirm that you have obtained client
+                consent before sharing their details with Softaculor.
+              </li>
+              <li>
+                <strong className="text-foreground">Commission &amp; Payment Storage:</strong> Commission
+                calculations, wallet ledger entries, withdrawal requests, bank/IBAN or PayPal payout details, and
+                admin-verified payment references are stored in encrypted PostgreSQL databases protected by
+                Row-Level Security (RLS) so each partner can only access their own records.
+              </li>
+              <li>
+                <strong className="text-foreground">Data Protection &amp; Access Controls:</strong> Authentication is
+                handled via hashed credentials and secure JWT sessions. Role-based access control ensures internal
+                admin notes and other partners&apos; records are never accessible to unauthorized users.
+              </li>
+              <li>
+                <strong className="text-foreground">Data Retention &amp; Deletion:</strong> Active partner accounts
+                and financial audit records are retained as required for accounting and tax compliance. You may
+                request profile updates, data export, or account deletion (subject to statutory financial retention)
+                by emailing <a href={`mailto:${contactInfo.email}`} className="text-primary underline">{contactInfo.email}</a>.
+              </li>
+            </ul>
+          </div>
+        ),
+      },
     ],
     []
   );

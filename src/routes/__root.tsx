@@ -17,6 +17,7 @@ import { ProximityReveal } from "../components/site/ProximityReveal";
 import { useReveal } from "../components/site/useReveal";
 import { useRouterState } from "@tanstack/react-router";
 import { Toaster } from "../components/ui/sonner";
+import { AuthProvider } from "../lib/auth-context";
 
 function NotFoundComponent() {
   return (
@@ -141,16 +142,19 @@ function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   useReveal(pathname);
+  const isDashboardRoute = pathname.startsWith("/partner") || pathname.startsWith("/admin");
 
   return (
     <QueryClientProvider client={queryClient}>
-      <ProximityReveal />
-      <Header />
-      <main key={pathname} className="page-enter">
-        <Outlet />
-      </main>
-      <Footer />
-      <Toaster position="top-right" richColors />
+      <AuthProvider>
+        <ProximityReveal />
+        {!isDashboardRoute && <Header />}
+        <main key={pathname} className="page-enter">
+          <Outlet />
+        </main>
+        {!isDashboardRoute && <Footer />}
+        <Toaster position="top-right" richColors />
+      </AuthProvider>
     </QueryClientProvider>
   );
 }

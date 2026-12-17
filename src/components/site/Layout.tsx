@@ -220,7 +220,13 @@ export function Header() {
               </Link>
             ))}
           </nav>
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2.5">
+            <Link
+              to="/login"
+              className="reveal-edge-sm hidden items-center gap-2 rounded-full border border-white/20 bg-white/5 px-4 py-2.5 text-sm font-semibold text-white transition-all hover:border-primary/60 hover:bg-white/10 sm:inline-flex"
+            >
+              Login / Partner Portal
+            </Link>
             <ButtonLink to="/contact" className="hidden py-2.5 px-5 text-sm sm:inline-flex">
               Let's Talk
             </ButtonLink>
@@ -276,7 +282,13 @@ export function Header() {
                 {n.label}
               </Link>
             ))}
-            <ButtonLink to="/contact" className="mt-3 justify-center py-2.5">
+            <Link
+              to="/login"
+              className="mt-2 flex items-center justify-center rounded-xl border border-white/20 bg-white/5 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-white/10"
+            >
+              Login / Partner Portal
+            </Link>
+            <ButtonLink to="/contact" className="mt-2 justify-center py-2.5">
               Let's Talk
             </ButtonLink>
           </div>
