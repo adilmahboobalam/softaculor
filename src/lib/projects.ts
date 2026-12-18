@@ -27,6 +27,54 @@ export const projects: Project[] = [
     image: "/images/projects/digitalvibez.webp",
     link: "https://digitalvibez.us/",
   },
+    {
+    slug: "premierinnexpress",
+    title: "Premier Inn Express",
+    category: "Business Websites",
+    summary: "Hospitality website introducing hotel accommodation and guest services.",
+    tags: ["Hospitality", "Hotel"],
+    image: "/images/projects/premierinnexpress.webp",
+    link: "https://premierinnexpress.pk/",
+  },
+  {
+    slug: "bit-appliance-repair",
+    title: "Bit Appliance Repair",
+    category: "Business Websites",
+    summary:
+      "Appliance repair service website in Long Island, NY, featuring same-day service booking and repair requests.",
+    tags: ["Appliance Repair", "Services"],
+    image: "/images/projects/bit-appliance-repair.webp",
+    link: "https://bitappliancerepair.com/",
+  },
+   {
+    slug: "isorixengineering",
+    title: "Isorix Engineering",
+    category: "Business Websites",
+    summary:
+      "Industrial engineering website covering consultancy, process safety and risk assessment.",
+    tags: ["Engineering", "Consultancy"],
+    image: "/images/projects/isorixengineering.webp",
+    link: "https://isorixengineering.com/",
+  },
+  {
+    slug: "drmichelepelliccioni",
+    title: "Dr. Michele Pelliccioni",
+    category: "Business Websites",
+    summary: "Medical practice website presenting plastic surgery and aesthetic medicine services.",
+    tags: ["Healthcare", "Medical Practice"],
+    image: "/images/projects/drmichelepelliccioni.webp",
+    link: "https://www.drmichelepelliccioni.it/",
+  },
+  {
+    slug: "footytalent",
+    title: "FootyTalent",
+    category: "Platforms & Media",
+    summary:
+      "Global football player discovery platform connecting rising athletes with scouts, agents and clubs worldwide.",
+    tags: ["Football", "Sports Platform"],
+    image: "/images/projects/footytalent.webp",
+    link: "https://footytalent.com/",
+  },
   {
     slug: "alkuwaitcarpenter",
     title: "Al Kuwait Carpenter",
@@ -56,54 +104,8 @@ export const projects: Project[] = [
     image: "/images/projects/zoitex.webp",
     link: "https://zoitex.co.uk/",
   },
-  {
-    slug: "isorixengineering",
-    title: "Isorix Engineering",
-    category: "Business Websites",
-    summary:
-      "Industrial engineering website covering consultancy, process safety and risk assessment.",
-    tags: ["Engineering", "Consultancy"],
-    image: "/images/projects/isorixengineering.webp",
-    link: "https://isorixengineering.com/",
-  },
-  {
-    slug: "drmichelepelliccioni",
-    title: "Dr. Michele Pelliccioni",
-    category: "Business Websites",
-    summary: "Medical practice website presenting plastic surgery and aesthetic medicine services.",
-    tags: ["Healthcare", "Medical Practice"],
-    image: "/images/projects/drmichelepelliccioni.webp",
-    link: "https://www.drmichelepelliccioni.it/",
-  },
-  {
-    slug: "premierinnexpress",
-    title: "Premier Inn Express",
-    category: "Business Websites",
-    summary: "Hospitality website introducing hotel accommodation and guest services.",
-    tags: ["Hospitality", "Hotel"],
-    image: "/images/projects/premierinnexpress.webp",
-    link: "https://premierinnexpress.pk/",
-  },
-  {
-    slug: "bit-appliance-repair",
-    title: "Bit Appliance Repair",
-    category: "Business Websites",
-    summary:
-      "Appliance repair service website in Long Island, NY, featuring same-day service booking and repair requests.",
-    tags: ["Appliance Repair", "Services"],
-    image: "/images/projects/bit-appliance-repair.webp",
-    link: "https://bitappliancerepair.com/",
-  },
-  {
-    slug: "footytalent",
-    title: "FootyTalent",
-    category: "Platforms & Media",
-    summary:
-      "Global football player discovery platform connecting rising athletes with scouts, agents and clubs worldwide.",
-    tags: ["Football", "Sports Platform"],
-    image: "/images/projects/footytalent.webp",
-    link: "https://footytalent.com/",
-  },
+ 
+
   {
     slug: "haf-event-planner",
     title: "HAF Event Planner",
