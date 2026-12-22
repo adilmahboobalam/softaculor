@@ -1,30 +1,27 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Calendar, Clock } from "lucide-react";
-import { blogPosts } from "@/lib/site";
+import { breadcrumbs, seo } from "@/lib/seo";
 import { PageHero, CtaBand } from "@/components/site/Layout";
 
-export const Route = createFileRoute("/blog")({
-  head: () => ({
-    meta: [
-      { title: "Blog & Insights — Softaculor" },
-      {
-        name: "description",
-        content:
-          "In-depth articles and practical guides on web development, technical SEO, brand identity systems, and high-ROI Meta advertising.",
-      },
-      { property: "og:title", content: "Blog & Insights — Softaculor" },
-      {
-        property: "og:description",
-        content: "Practical guides on modern web development, SEO, branding, and performance marketing.",
-      },
-      { property: "og:url", content: "/blog" },
-    ],
-    links: [{ rel: "canonical", href: "/blog" }],
-  }),
+export const Route = createFileRoute("/blog/")({
+  // Only the card fields: the article text loads with the article itself.
+  loader: async () => {
+    const { blogPosts } = await import("@/lib/blogs");
+    return blogPosts.map(({ content, keyTakeaways, tags, ...card }) => card);
+  },
+  head: () =>
+    seo({
+      title: "Blog: Web, SEO, Branding & Ads Guides — Softaculor",
+      description:
+        "In-depth articles and practical guides on web development, technical SEO, brand identity systems and Meta advertising from the Softaculor team.",
+      path: "/blog",
+      jsonLd: [breadcrumbs([["Home", "/"], ["Blog", "/blog"]])],
+    }),
   component: BlogIndexPage,
 });
 
 function BlogIndexPage() {
+  const blogPosts = Route.useLoaderData();
   return (
     <>
       <PageHero
@@ -46,6 +43,9 @@ function BlogIndexPage() {
                   src={p.image}
                   alt={p.title}
                   loading="lazy"
+                  decoding="async"
+                  width={912}
+                  height={736}
                   className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
                 <span className="absolute top-4 left-4 rounded-full bg-black/70 backdrop-blur-md px-3 py-1 text-xs font-bold text-white border border-white/10">

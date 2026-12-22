@@ -1,63 +1,59 @@
 import { createFileRoute, notFound, Link } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, Calendar, Clock, CheckCircle2, Share2, Sparkles } from "lucide-react";
-import { getBlogPost, blogPosts } from "@/lib/site";
+import { absoluteUrl, breadcrumbs, organizationRef, seo } from "@/lib/seo";
 import { ButtonLink, CtaBand } from "@/components/site/Layout";
 import { useState } from "react";
 
 export const Route = createFileRoute("/blog/$slug")({
-  loader: ({ params }) => {
+  loader: async ({ params }) => {
+    const { getBlogPost, blogPosts } = await import("@/lib/blogs");
     const post = getBlogPost(params.slug);
     if (!post) throw notFound();
-    return { slug: post.slug };
+    const relatedPosts = blogPosts
+      .filter((p) => p.slug !== post.slug)
+      .slice(0, 2)
+      .map(({ slug, category, title, excerpt }) => ({ slug, category, title, excerpt }));
+    return { post, relatedPosts };
   },
-  head: ({ params }) => {
-    const post = getBlogPost(params.slug);
-    const title = post ? `${post.title} — Softaculor Blog` : "Blog — Softaculor";
-    return {
+  head: ({ loaderData }) => {
+    if (!loaderData) return {};
+    const { post } = loaderData;
+    const path = `/blog/${post.slug}`;
+    const published = new Date(`${post.date} UTC`).toISOString().slice(0, 10);
+    return seo({
+      title: `${post.title} — Softaculor`,
+      description: post.excerpt,
+      path,
+      image: post.image,
+      type: "article",
       meta: [
-        { title },
-        { name: "description", content: post?.excerpt ?? "" },
-        { property: "og:title", content: title },
-        { property: "og:description", content: post?.excerpt ?? "" },
-        { property: "og:url", content: `/blog/${params.slug}` },
-        { property: "og:type", content: "article" },
+        { property: "article:published_time", content: published },
+        { property: "article:section", content: post.category },
       ],
-      links: [{ rel: "canonical", href: `/blog/${params.slug}` }],
-      scripts: post
-        ? [
-            {
-              type: "application/ld+json",
-              children: JSON.stringify({
-                "@context": "https://schema.org",
-                "@type": "BlogPosting",
-                headline: post.title,
-                description: post.excerpt,
-                datePublished: post.date,
-                author: {
-                  "@type": "Person",
-                  name: post.author.name,
-                },
-                publisher: {
-                  "@type": "Organization",
-                  name: "Softaculor",
-                },
-              }),
-            },
-          ]
-        : [],
-    };
+      jsonLd: [
+        {
+          "@type": "BlogPosting",
+          headline: post.title,
+          description: post.excerpt,
+          image: absoluteUrl(post.image),
+          datePublished: published,
+          dateModified: published,
+          articleSection: post.category,
+          keywords: post.tags.join(", "),
+          mainEntityOfPage: absoluteUrl(path),
+          author: { "@type": "Person", name: post.author.name, jobTitle: post.author.role },
+          publisher: organizationRef,
+        },
+        breadcrumbs([["Home", "/"], ["Blog", "/blog"], [post.title, path]]),
+      ],
+    });
   },
   component: BlogPostDetail,
 });
 
 function BlogPostDetail() {
-  const { slug } = Route.useLoaderData();
-  const post = getBlogPost(slug)!;
+  const { post, relatedPosts } = Route.useLoaderData();
   const [copied, setCopied] = useState(false);
-
-  const relatedPosts = blogPosts
-    .filter((p) => p.slug !== post.slug)
-    .slice(0, 2);
 
   const handleShare = () => {
     if (typeof navigator !== "undefined" && navigator.clipboard) {
@@ -147,6 +143,9 @@ function BlogPostDetail() {
           <img
             src={post.image}
             alt={post.title}
+            width={912}
+            height={736}
+            fetchPriority="high"
             className="aspect-[16/9] w-full object-cover"
           />
         </div>

@@ -1,24 +1,28 @@
-# Pixel Perfect Implementation
+# Softaculor
 
-Implement exactly the screenshot and nothing else
+Website and Partner Portal for [Softaculor](https://softaculor.com), a digital agency in Lahore, Pakistan.
 
-This project was built with [Lovable](https://lovable.dev).
+- Public site: services, portfolio, blog, contact and legal pages (server-rendered)
+- Partner Portal (`/partner`): project referrals, commissions and withdrawals
+- Admin area (`/admin`): partners, projects, payouts, settings and audit logs
 
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/d20a3121-0e06-48ac-9b4e-f2a0f389d4a2).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
+Built with TanStack Start, React, Tailwind CSS and Supabase.
 
 ## Development
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+Requires Node.js and npm.
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
+npm install
+cp .env.example .env
 npm run dev
 ```
+
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Development server on port 8080 |
+| `npm run build` | Production build |
+| `npm test` | Tests |
+| `npm run lint` | Lint |
+
+When you add a public page or blog post, add it to `public/sitemap.xml` (a test checks this).

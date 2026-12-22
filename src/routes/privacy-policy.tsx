@@ -28,28 +28,19 @@ import {
   Sparkles,
 } from "lucide-react";
 import { PageHero, ButtonLink } from "@/components/site/Layout";
+import { breadcrumbs, seo } from "@/lib/seo";
 import { contactInfo } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/privacy-policy")({
-  head: () => ({
-    meta: [
-      { title: "Privacy Policy — Softaculor Software & Digital Agency" },
-      {
-        name: "description",
-        content:
-          "Official Privacy Policy of Softaculor. Learn how we handle project data, client credentials, telemetry, cookies, and privacy rights across our software engineering and digital services.",
-      },
-      { property: "og:title", content: "Privacy Policy — Softaculor" },
-      {
-        property: "og:description",
-        content:
-          "Enterprise data privacy, client code confidentiality, GDPR/international standards compliance, and transparent data practices by Softaculor.",
-      },
-      { property: "og:url", content: "/privacy-policy" },
-    ],
-    links: [{ rel: "canonical", href: "/privacy-policy" }],
-  }),
+  head: () =>
+    seo({
+      title: "Privacy Policy — Softaculor",
+      description:
+        "How Softaculor handles project data, client credentials, cookies, partner accounts and your privacy rights across our digital services.",
+      path: "/privacy-policy",
+      jsonLd: [breadcrumbs([["Home", "/"], ["Privacy Policy", "/privacy-policy"]])],
+    }),
   component: PrivacyPolicyPage,
 });
 

@@ -8,22 +8,22 @@ import {
   MessagesSquare,
   Check,
 } from "lucide-react";
-import { services, projects, projectCategories, faqs } from "@/lib/site";
+import { services, faqs } from "@/lib/site";
+import { projects, projectCategories } from "@/lib/projects";
+import { faqPage, seo } from "@/lib/seo";
 import { ButtonLink, SectionHead, FaqList, CtaBand } from "@/components/site/Layout";
 import { ProjectSlider } from "@/components/site/Projects";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: "Softaculor — Web Development, SEO, Design & Meta Ads Agency" },
-      { name: "description", content: "Softaculor builds high-performing websites, improves search visibility, creates brand design and runs Facebook & Instagram ads." },
-      { property: "og:title", content: "Softaculor — Digital Agency" },
-      { property: "og:description", content: "Web development, SEO, graphic design and Meta ads for growing businesses." },
-      { property: "og:url", content: "/" },
-    ],
-    links: [{ rel: "canonical", href: "/" }],
-  }),
+  head: () =>
+    seo({
+      title: "Softaculor — Web Development, SEO, Design & Meta Ads Agency",
+      description:
+        "Softaculor builds high-performing websites, improves search visibility, creates brand design and runs Facebook & Instagram ads for growing businesses.",
+      path: "/",
+      jsonLd: [faqPage(faqs)],
+    }),
   component: Home,
 });
 
@@ -43,8 +43,16 @@ function useTypewriter(words: string[]) {
   const [text, setText] = useState(words[0] ?? "");
   const [isDeleting, setIsDeleting] = useState(false);
   const [isPaused, setIsPaused] = useState(false);
+  const [started, setStarted] = useState(false);
+
+  // Hold the first phrase until the page has settled, so typing never competes with loading.
+  useEffect(() => {
+    const timer = setTimeout(() => setStarted(true), 4000);
+    return () => clearTimeout(timer);
+  }, []);
 
   useEffect(() => {
+    if (!started) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setText(words[0] ?? "");
       return;
@@ -83,7 +91,7 @@ function useTypewriter(words: string[]) {
     }
 
     return () => clearTimeout(timeout);
-  }, [text, isDeleting, wordIndex, words]);
+  }, [started, text, isDeleting, wordIndex, words]);
 
   return { text, isPaused };
 }
@@ -156,7 +164,7 @@ function Home() {
         ))}
       </section>
 
-      <section className="bg-surface py-24">
+      <section className="render-when-near bg-surface py-24">
         <div className="container-x">
           <SectionHead eyebrow="What we do" title="Four services. One focused team." text="Everything you need to launch, be found and grow online." />
           <div className="grid gap-6 md:grid-cols-2">
@@ -180,7 +188,7 @@ function Home() {
         </div>
       </section>
 
-      <section className="container-x py-24">
+      <section className="render-when-near container-x py-24">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
           <SectionHead
             eyebrow="Featured builds"
@@ -213,7 +221,7 @@ function Home() {
         <ProjectSlider key={filter} items={shown} />
       </section>
 
-      <section className="bg-navy-gradient py-24 text-navy-foreground">
+      <section className="render-when-near bg-navy-gradient py-24 text-navy-foreground">
         <div className="container-x">
           <p className="eyebrow">Our process</p>
           <h2 className="mt-3 max-w-xl text-3xl font-extrabold md:text-5xl">A clear path from idea to results</h2>
@@ -229,7 +237,7 @@ function Home() {
         </div>
       </section>
 
-      <section className="container-x grid gap-12 py-24 lg:grid-cols-2">
+      <section className="render-when-near container-x grid gap-12 py-24 lg:grid-cols-2">
         <SectionHead eyebrow="Why Softaculor" title="Thoughtful work, clearly communicated." text="We don't promise miracles. We promise careful execution and honest advice." />
         <ul className="space-y-4">
           {["Thoughtful execution on every detail", "Clear, regular communication", "Consistent brand presentation", "Responsive design across every device", "Performance awareness from the first line of code"].map((t) => (
@@ -240,7 +248,7 @@ function Home() {
         </ul>
       </section>
 
-      <section className="bg-surface py-24">
+      <section className="render-when-near bg-surface py-24">
         <div className="container-x max-w-3xl">
           <SectionHead eyebrow="FAQ" title="Common questions" center />
           <FaqList items={faqs} />

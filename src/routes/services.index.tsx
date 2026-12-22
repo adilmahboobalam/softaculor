@@ -2,18 +2,17 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { services } from "@/lib/site";
 import { PageHero, CtaBand } from "@/components/site/Layout";
+import { breadcrumbs, seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/services/")({
-  head: () => ({
-    meta: [
-      { title: "Services — Softaculor" },
-      { name: "description", content: "Web development, SEO, graphic design and Meta ads management by Softaculor." },
-      { property: "og:title", content: "Services — Softaculor" },
-      { property: "og:description", content: "Four focused digital services to help your business grow." },
-      { property: "og:url", content: "/services" },
-    ],
-    links: [{ rel: "canonical", href: "/services" }],
-  }),
+  head: () =>
+    seo({
+      title: "Web Development, SEO, Design & Ads Services — Softaculor",
+      description:
+        "Explore Softaculor's four services: web development, SEO, graphic design and Meta ads management, delivered by one team with a shared strategy.",
+      path: "/services",
+      jsonLd: [breadcrumbs([["Home", "/"], ["Services", "/services"]])],
+    }),
   component: ServicesPage,
 });
 

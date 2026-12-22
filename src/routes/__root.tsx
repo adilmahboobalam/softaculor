@@ -8,16 +8,17 @@ import {
   Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { lazy, Suspense, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
-import { reportLovableError } from "../lib/lovable-error-reporting";
+import manropeLatin from "@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url";
+import { isPortalPath, siteJsonLd } from "../lib/seo";
 import { Header, Footer } from "../components/site/Layout";
 import { ProximityReveal } from "../components/site/ProximityReveal";
 import { useReveal } from "../components/site/useReveal";
 import { useRouterState } from "@tanstack/react-router";
-import { Toaster } from "../components/ui/sonner";
-import { AuthProvider } from "../lib/auth-context";
+
+const PortalProviders = lazy(() => import("../components/portal/PortalProviders"));
 
 function NotFoundComponent() {
   return (
@@ -44,9 +45,6 @@ function NotFoundComponent() {
 function ErrorComponent({ error, reset }: ErrorComponentProps) {
   console.error(error);
   const router = useRouter();
-  useEffect(() => {
-    reportLovableError(error, { boundary: "tanstack_root_error_component" });
-  }, [error]);
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
@@ -80,43 +78,36 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
-  head: () => ({
+  head: ({ matches }) => ({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Softaculor — Digital Agency" },
       { name: "description", content: "Web development, SEO, graphic design and Meta ads." },
-      { property: "og:type", content: "website" },
+      { name: "theme-color", content: "#080e1e" },
+      {
+        name: "robots",
+        content: isPortalPath(matches.at(-1)?.pathname ?? "/")
+          ? "noindex, nofollow"
+          : "index, follow, max-image-preview:large",
+      },
       { property: "og:site_name", content: "Softaculor" },
+      { property: "og:locale", content: "en_US" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    scripts: [
-      {
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "Organization",
-          name: "Softaculor",
-          description: "Digital agency offering web development, SEO, graphic design and Meta ads management.",
-          slogan: "Ideas • Code • Solutions",
-          telephone: "+923019736269",
-          email: "softaculor@gmail.com",
-          address: {
-            "@type": "PostalAddress",
-            addressLocality: "Lahore",
-            addressCountry: "PK",
-          },
-        }),
-      },
-    ],
+    scripts: [siteJsonLd],
     links: [
+      {
+        rel: "preload",
+        href: manropeLatin,
+        as: "font",
+        type: "font/woff2",
+        crossOrigin: "anonymous",
+      },
       { rel: "stylesheet", href: appCss },
       { rel: "icon", href: "/favicon.ico?v=2", type: "image/x-icon", sizes: "48x48" },
       { rel: "icon", href: "/favicon.png?v=2", type: "image/png", sizes: "192x192" },
       { rel: "apple-touch-icon", href: "/apple-touch-icon.png?v=2", sizes: "180x180" },
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" },
     ],
   }),
   shellComponent: RootShell,
@@ -145,17 +136,26 @@ function RootComponent() {
   useReveal(pathname);
   const isDashboardRoute = pathname.startsWith("/partner") || pathname.startsWith("/admin");
 
+  const page = (
+    <>
+      {!isDashboardRoute && <Header />}
+      <main key={pathname} className="page-enter">
+        <Outlet />
+      </main>
+      {!isDashboardRoute && <Footer />}
+    </>
+  );
+
   return (
     <QueryClientProvider client={queryClient}>
-      <AuthProvider>
-        <ProximityReveal />
-        {!isDashboardRoute && <Header />}
-        <main key={pathname} className="page-enter">
-          <Outlet />
-        </main>
-        {!isDashboardRoute && <Footer />}
-        <Toaster position="top-right" richColors />
-      </AuthProvider>
+      <ProximityReveal />
+      {isPortalPath(pathname) ? (
+        <Suspense fallback={null}>
+          <PortalProviders>{page}</PortalProviders>
+        </Suspense>
+      ) : (
+        page
+      )}
     </QueryClientProvider>
   );
 }

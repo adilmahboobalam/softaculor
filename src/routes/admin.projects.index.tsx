@@ -14,7 +14,7 @@ import {
 import { DashboardShell } from "@/components/portal/DashboardShell";
 import { ProjectStatusBadge } from "@/components/portal/PortalBadges";
 
-export const Route = createFileRoute("/admin/projects")({
+export const Route = createFileRoute("/admin/projects/")({
   head: () => ({
     meta: [{ title: "Project Management — Softaculor Admin" }],
   }),

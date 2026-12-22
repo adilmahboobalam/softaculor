@@ -28,28 +28,19 @@ import {
   Zap,
 } from "lucide-react";
 import { PageHero, ButtonLink } from "@/components/site/Layout";
+import { breadcrumbs, seo } from "@/lib/seo";
 import { contactInfo } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/terms-and-conditions")({
-  head: () => ({
-    meta: [
-      { title: "Terms & Conditions — Softaculor Software & Digital Agency" },
-      {
-        name: "description",
-        content:
-          "Official Terms and Conditions governing software engineering, web development, SEO, UI/UX design, and Meta Ads services by Softaculor in Lahore, Pakistan.",
-      },
-      { property: "og:title", content: "Terms & Conditions — Softaculor" },
-      {
-        property: "og:description",
-        content:
-          "Clear, transparent, and fair legal terms covering code ownership, milestone billing, 30-day bug warranties, and project deliverables.",
-      },
-      { property: "og:url", content: "/terms-and-conditions" },
-    ],
-    links: [{ rel: "canonical", href: "/terms-and-conditions" }],
-  }),
+  head: () =>
+    seo({
+      title: "Terms & Conditions — Softaculor",
+      description:
+        "The terms governing Softaculor web development, SEO, design, Meta ads and Partner Program services: ownership, billing, warranties and payouts.",
+      path: "/terms-and-conditions",
+      jsonLd: [breadcrumbs([["Home", "/"], ["Terms & Conditions", "/terms-and-conditions"]])],
+    }),
   component: TermsAndConditionsPage,
 });
 
