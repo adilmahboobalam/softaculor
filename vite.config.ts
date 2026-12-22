@@ -1,15 +1,53 @@
-// @lovable.dev/vite-tanstack-config already includes the following — do NOT add them manually
-// or the app will break with duplicate plugins:
-//   - TanStack devtools (dev-only, first), tanstackStart, viteReact, tailwindcss, tsConfigPaths,
-//     nitro (build-only using cloudflare as a default target), VITE_* env injection, @ path alias,
-//     React/TanStack dedupe, error logger plugins, and sandbox detection (port/host/strictPort).
-// You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
-import { defineConfig } from "@lovable.dev/vite-tanstack-config";
+import { defineConfig } from "vite";
+import tailwindcss from "@tailwindcss/vite";
+import react from "@vitejs/plugin-react";
+import { tanstackStart } from "@tanstack/react-start/plugin/vite";
+import { nitro } from "nitro/vite";
 
-export default defineConfig({
-  tanstackStart: {
-    // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
-    // nitro/vite builds from this
-    server: { entry: "server" },
+// Public pages are the same for every visitor, so the CDN may keep the rendered
+// HTML. Portal pages (/login, /partner, /admin, ...) are left out on purpose.
+const publicPage = {
+  headers: { "cache-control": "public, max-age=0, s-maxage=3600, stale-while-revalidate=86400" },
+};
+const staticImage = { headers: { "cache-control": "public, max-age=2592000" } };
+
+export default defineConfig(({ command }) => ({
+  server: { host: "::", port: 8080 },
+  css: { transformer: "lightningcss" },
+  resolve: {
+    tsconfigPaths: true,
+    dedupe: ["react", "react-dom", "@tanstack/react-query", "@tanstack/query-core"],
   },
-});
+  plugins: [
+    tailwindcss(),
+    tanstackStart({
+      // src/server.ts wraps the default entry to show a friendly page on SSR errors.
+      server: { entry: "server" },
+      importProtection: {
+        behavior: "error",
+        client: { files: ["**/server/**"], specifiers: ["server-only"] },
+      },
+    }),
+    // Nitro detects the host (Vercel in production) at build time.
+    ...(command === "build"
+      ? [
+          nitro({
+            routeRules: {
+              "/": publicPage,
+              "/about": publicPage,
+              "/services": publicPage,
+              "/services/**": publicPage,
+              "/portfolio": publicPage,
+              "/blog": publicPage,
+              "/blog/**": publicPage,
+              "/contact": publicPage,
+              "/privacy-policy": publicPage,
+              "/terms-and-conditions": publicPage,
+              "/images/**": staticImage,
+            },
+          }),
+        ]
+      : []),
+    react(),
+  ],
+}));

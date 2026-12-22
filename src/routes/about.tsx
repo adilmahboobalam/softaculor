@@ -1,17 +1,16 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageHero, SectionHead, CtaBand } from "@/components/site/Layout";
+import { breadcrumbs, seo } from "@/lib/seo";
 
 export const Route = createFileRoute("/about")({
-  head: () => ({
-    meta: [
-      { title: "About Us — Softaculor" },
-      { name: "description", content: "Softaculor is a digital agency focused on ideas, code and solutions for growing businesses." },
-      { property: "og:title", content: "About Softaculor" },
-      { property: "og:description", content: "Ideas • Code • Solutions — meet the agency." },
-      { property: "og:url", content: "/about" },
-    ],
-    links: [{ rel: "canonical", href: "/about" }],
-  }),
+  head: () =>
+    seo({
+      title: "About Softaculor — Digital Agency in Lahore, Pakistan",
+      description:
+        "Softaculor is a digital agency in Lahore combining web development, SEO, design and advertising to help growing businesses build their online presence.",
+      path: "/about",
+      jsonLd: [breadcrumbs([["Home", "/"], ["About Us", "/about"]])],
+    }),
   component: About,
 });
 

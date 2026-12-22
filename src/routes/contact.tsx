@@ -3,19 +3,19 @@ import { useState } from "react";
 import { CheckCircle2, Phone, Mail, MapPin, MessageSquare, ArrowRight, Loader2, AlertCircle, Send } from "lucide-react";
 import { services, contactInfo } from "@/lib/site";
 import { PageHero } from "@/components/site/Layout";
+import { Toaster } from "@/components/ui/sonner";
+import { breadcrumbs, seo } from "@/lib/seo";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/contact")({
-  head: () => ({
-    meta: [
-      { title: "Contact Us — Softaculor" },
-      { name: "description", content: "Get in touch with Softaculor in Lahore, Pakistan. Call 03019736269 or email softaculor@gmail.com for a custom project quote." },
-      { property: "og:title", content: "Contact Softaculor — Lahore, Pakistan" },
-      { property: "og:description", content: "Call 03019736269 or email softaculor@gmail.com to start your project." },
-      { property: "og:url", content: "/contact" },
-    ],
-    links: [{ rel: "canonical", href: "/contact" }],
-  }),
+  head: () =>
+    seo({
+      title: "Contact Softaculor — Get a Custom Project Quote",
+      description:
+        "Contact Softaculor in Lahore, Pakistan. Call 0301 9736269, message us on WhatsApp or email softaculor@gmail.com for a custom project quote.",
+      path: "/contact",
+      jsonLd: [breadcrumbs([["Home", "/"], ["Contact", "/contact"]])],
+    }),
   component: Contact,
 });
 
@@ -88,6 +88,7 @@ function Contact() {
 
   return (
     <>
+      <Toaster position="top-right" richColors />
       <PageHero eyebrow="Contact Us" title="Let's talk about your project" intro="Have a question or ready to scale your digital presence? Reach out directly or send us an enquiry below." />
       
       <section className="container-x py-16">

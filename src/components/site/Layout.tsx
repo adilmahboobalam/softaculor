@@ -3,10 +3,10 @@ import { useEffect, useState, useRef, type ReactNode } from "react";
 import { ChevronDown, Menu, X, ArrowRight, Plus, Phone, Mail, MapPin, Linkedin, Facebook, Instagram, Github, Twitter, MessageCircle } from "lucide-react";
 import { announcement, services, contactInfo, socialLinks } from "@/lib/site";
 import { cn } from "@/lib/utils";
-import imgWeb from "@/assets/service-web-development.jpg";
-import imgSeo from "@/assets/service-seo.jpg";
-import imgDesign from "@/assets/service-graphic-design.jpg";
-import imgAds from "@/assets/service-meta-ads.jpg";
+import imgWeb from "@/assets/service-web-development.webp";
+import imgSeo from "@/assets/service-seo.webp";
+import imgDesign from "@/assets/service-graphic-design.webp";
+import imgAds from "@/assets/service-meta-ads.webp";
 import logoImg from "@/assets/logo.png";
 import logoLightImg from "@/assets/logo-light.png";
 

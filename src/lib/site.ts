@@ -155,15 +155,3 @@ export const faqs = [
   { q: "How does Facebook and Instagram advertising work?", a: "We define your goal and audience, set up tracking, launch campaigns and optimize them based on results." },
   { q: "Can I request a custom quote?", a: "Absolutely. Tell us about your project through the contact page and we'll prepare a tailored proposal." },
 ];
-
-export { projects, projectCategories, type Project, type ProjectCategory } from "./projects";
-
-export const posts = [
-  { title: "What makes a business website convert?", category: "Web Development", excerpt: "The structural and design choices that turn visitors into enquiries." },
-  { title: "Technical SEO basics every site owner should know", category: "SEO", excerpt: "Crawling, indexing, speed and structure explained without the jargon." },
-  { title: "Building a consistent brand identity", category: "Graphic Design", excerpt: "Why consistency matters more than any single logo." },
-  { title: "Choosing the right Meta Ads objective", category: "Meta Ads", excerpt: "Awareness, traffic, leads or sales — how to pick the right goal." },
-];
-
-export * from "./graphicDesigns";
-export * from "./blogs";

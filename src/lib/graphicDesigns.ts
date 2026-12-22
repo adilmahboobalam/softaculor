@@ -676,3 +676,6 @@ export const graphicDesigns: GraphicDesign[] = [
     "image": "https://adiportfolio786.wordpress.com/wp-content/uploads/2025/08/0003-1.png"
   }
 ];
+
+/** WordPress resizes its own images, so cards load a small copy instead of the original. */
+export const designThumb = (image: string) => `${image}?w=400`;

@@ -1,36 +1,36 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { Search, Code2, Palette, X, ZoomIn, ExternalLink } from "lucide-react";
+import { projects, projectCategories } from "@/lib/projects";
 import {
-  projects,
-  projectCategories,
+  designThumb,
   graphicDesigns,
   graphicDesignCategories,
   type GraphicDesign,
-} from "@/lib/site";
+} from "@/lib/graphicDesigns";
+import { breadcrumbs, seo } from "@/lib/seo";
 import { PageHero, CtaBand } from "@/components/site/Layout";
 import { ProjectGrid } from "@/components/site/Projects";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/portfolio")({
-  head: () => ({
-    meta: [
-      { title: `Portfolio: ${projects.length} Websites & ${graphicDesigns.length} Graphic Designs - Softaculor` },
-      {
-        name: "description",
-        content:
-          `Explore Softaculor's portfolio of ${projects.length} websites and ${graphicDesigns.length} graphic designs, logos, social media ads, packaging, and digital creatives.`,
-      },
-      { property: "og:title", content: `Portfolio: ${projects.length} Websites & ${graphicDesigns.length} Graphic Designs - Softaculor` },
-      {
-        property: "og:description",
-        content:
-          `${projects.length} websites and ${graphicDesigns.length} graphic designs, logos, ads, and packaging creatives.`,
-      },
-      { property: "og:url", content: "/portfolio" },
-    ],
-    links: [{ rel: "canonical", href: "/portfolio" }],
-  }),
+  // Counts come from the loader so the full project data stays out of the main bundle.
+  loader: async () => {
+    const [web, design] = await Promise.all([
+      import("@/lib/projects"),
+      import("@/lib/graphicDesigns"),
+    ]);
+    return { websites: web.projects.length, designs: design.graphicDesigns.length };
+  },
+  head: ({ loaderData }) =>
+    seo({
+      title: "Portfolio: Websites & Graphic Design Work — Softaculor",
+      description: loaderData
+        ? `Explore Softaculor's portfolio of ${loaderData.websites} websites and ${loaderData.designs} graphic designs: logos, social media ads, packaging and digital creatives.`
+        : "Explore Softaculor's portfolio of websites, logos, social media ads and packaging.",
+      path: "/portfolio",
+      jsonLd: [breadcrumbs([["Home", "/"], ["Portfolio", "/portfolio"]])],
+    }),
   component: PortfolioPage,
 });
 
@@ -172,7 +172,8 @@ function PortfolioPage() {
           <div className="relative w-full md:w-72 shrink-0">
             <Search className="absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
             <input
-              type="text"
+              type="search"
+              aria-label="Search the portfolio"
               placeholder={department === "web" ? "Search projects..." : "Search 93 designs..."}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
@@ -238,8 +239,10 @@ function GraphicDesignCard({
     >
       <div className="relative aspect-square overflow-hidden bg-muted flex items-center justify-center">
         <img
-          src={design.image}
-          alt={design.title}
+          src={designThumb(design.image)}
+          alt={`${design.title} — ${design.category} by Softaculor`}
+          width={400}
+          height={400}
           loading="lazy"
           decoding="async"
           className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"

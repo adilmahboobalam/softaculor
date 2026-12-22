@@ -1,7 +1,7 @@
-import imgWeb from "@/assets/service-web-development.jpg";
-import imgSeo from "@/assets/service-seo.jpg";
-import imgDesign from "@/assets/service-graphic-design.jpg";
-import imgAds from "@/assets/service-meta-ads.jpg";
+import imgWeb from "@/assets/service-web-development.webp";
+import imgSeo from "@/assets/service-seo.webp";
+import imgDesign from "@/assets/service-graphic-design.webp";
+import imgAds from "@/assets/service-meta-ads.webp";
 
 export type BlogPost = {
   slug: string;

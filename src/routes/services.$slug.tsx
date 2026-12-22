@@ -1,6 +1,8 @@
 import { createFileRoute, notFound, Link } from "@tanstack/react-router";
 import { ArrowRight, Check, Palette } from "lucide-react";
-import { getService, graphicDesigns } from "@/lib/site";
+import { getService } from "@/lib/site";
+import { graphicDesigns, designThumb } from "@/lib/graphicDesigns";
+import { breadcrumbs, faqPage, organizationRef, seo } from "@/lib/seo";
 import { PageHero, ButtonLink, SectionHead, FaqList, CtaBand } from "@/components/site/Layout";
 
 export const Route = createFileRoute("/services/$slug")({
@@ -11,31 +13,25 @@ export const Route = createFileRoute("/services/$slug")({
   },
   head: ({ params }) => {
     const s = getService(params.slug);
-    const title = s ? `${s.name} Services — Softaculor` : "Service — Softaculor";
-    return {
-      meta: [
-        { title },
-        { name: "description", content: s?.intro ?? "" },
-        { property: "og:title", content: title },
-        { property: "og:description", content: s?.intro ?? "" },
-        { property: "og:url", content: `/services/${params.slug}` },
+    if (!s) return {};
+    const path = `/services/${s.slug}`;
+    return seo({
+      title: `${s.name} Services — Softaculor`,
+      description: s.intro,
+      path,
+      jsonLd: [
+        {
+          "@type": "Service",
+          name: s.name,
+          serviceType: s.name,
+          description: s.intro,
+          areaServed: "Worldwide",
+          provider: organizationRef,
+        },
+        faqPage(s.faqs),
+        breadcrumbs([["Home", "/"], ["Services", "/services"], [s.name, path]]),
       ],
-      links: [{ rel: "canonical", href: `/services/${params.slug}` }],
-      scripts: s
-        ? [
-            {
-              type: "application/ld+json",
-              children: JSON.stringify({
-                "@context": "https://schema.org",
-                "@type": "Service",
-                name: s.name,
-                description: s.intro,
-                provider: { "@type": "Organization", name: "Softaculor" },
-              }),
-            },
-          ]
-        : [],
-    };
+    });
   },
   component: ServicePage,
 });
@@ -94,9 +90,12 @@ function ServicePage() {
               >
                 <div className="relative aspect-square overflow-hidden bg-muted">
                   <img
-                    src={d.image}
+                    src={designThumb(d.image)}
                     alt={d.title}
                     loading="lazy"
+                    decoding="async"
+                    width={400}
+                    height={400}
                     className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                 </div>

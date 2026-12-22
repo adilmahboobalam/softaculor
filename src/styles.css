@@ -1,11 +1,12 @@
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
+@import "@fontsource-variable/manrope";
 
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -108,6 +109,11 @@
   @media (min-width: 768px) {
     padding-inline: 2rem;
   }
+}
+/* Below-the-fold sections: the browser skips laying them out until they are near the screen. */
+@utility render-when-near {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 800px;
 }
 @utility eyebrow {
   font-size: 0.75rem;

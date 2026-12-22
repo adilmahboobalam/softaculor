@@ -11,7 +11,6 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
-import { Route as BlogRouteImport } from './routes/blog'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
 import { Route as LoginRouteImport } from './routes/login'
@@ -24,21 +23,22 @@ import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as AdminAuditLogsRouteImport } from './routes/admin.audit-logs'
 import { Route as AdminCategoriesRouteImport } from './routes/admin.categories'
 import { Route as AdminPartnersRouteImport } from './routes/admin.partners'
-import { Route as AdminProjectsRouteImport } from './routes/admin.projects'
 import { Route as AdminRolesRouteImport } from './routes/admin.roles'
 import { Route as AdminSettingsRouteImport } from './routes/admin.settings'
 import { Route as AdminWithdrawalsRouteImport } from './routes/admin.withdrawals'
+import { Route as BlogIndexRouteImport } from './routes/blog.index'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 import { Route as PartnerIndexRouteImport } from './routes/partner.index'
 import { Route as PartnerEarningsRouteImport } from './routes/partner.earnings'
 import { Route as PartnerNotificationsRouteImport } from './routes/partner.notifications'
 import { Route as PartnerProfileRouteImport } from './routes/partner.profile'
-import { Route as PartnerProjectsRouteImport } from './routes/partner.projects'
 import { Route as PartnerSubmitProjectRouteImport } from './routes/partner.submit-project'
 import { Route as PartnerWithdrawalsRouteImport } from './routes/partner.withdrawals'
 import { Route as ServicesIndexRouteImport } from './routes/services.index'
 import { Route as ServicesSlugRouteImport } from './routes/services.$slug'
+import { Route as AdminProjectsIndexRouteImport } from './routes/admin.projects.index'
 import { Route as AdminProjectsIdRouteImport } from './routes/admin.projects.$id'
+import { Route as PartnerProjectsIndexRouteImport } from './routes/partner.projects.index'
 import { Route as PartnerProjectsIdRouteImport } from './routes/partner.projects.$id'
 
 const IndexRoute = IndexRouteImport.update({
@@ -49,11 +49,6 @@ const IndexRoute = IndexRouteImport.update({
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const BlogRoute = BlogRouteImport.update({
-  id: '/blog',
-  path: '/blog',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContactRoute = ContactRouteImport.update({
@@ -116,11 +111,6 @@ const AdminPartnersRoute = AdminPartnersRouteImport.update({
   path: '/admin/partners',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AdminProjectsRoute = AdminProjectsRouteImport.update({
-  id: '/admin/projects',
-  path: '/admin/projects',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const AdminRolesRoute = AdminRolesRouteImport.update({
   id: '/admin/roles',
   path: '/admin/roles',
@@ -136,10 +126,15 @@ const AdminWithdrawalsRoute = AdminWithdrawalsRouteImport.update({
   path: '/admin/withdrawals',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BlogIndexRoute = BlogIndexRouteImport.update({
+  id: '/blog/',
+  path: '/blog/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BlogSlugRoute = BlogSlugRouteImport.update({
-  id: '/$slug',
-  path: '/$slug',
-  getParentRoute: () => BlogRoute,
+  id: '/blog/$slug',
+  path: '/blog/$slug',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const PartnerIndexRoute = PartnerIndexRouteImport.update({
   id: '/partner/',
@@ -159,11 +154,6 @@ const PartnerNotificationsRoute = PartnerNotificationsRouteImport.update({
 const PartnerProfileRoute = PartnerProfileRouteImport.update({
   id: '/partner/profile',
   path: '/partner/profile',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PartnerProjectsRoute = PartnerProjectsRouteImport.update({
-  id: '/partner/projects',
-  path: '/partner/projects',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PartnerSubmitProjectRoute = PartnerSubmitProjectRouteImport.update({
@@ -186,21 +176,30 @@ const ServicesSlugRoute = ServicesSlugRouteImport.update({
   path: '/services/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminProjectsIndexRoute = AdminProjectsIndexRouteImport.update({
+  id: '/admin/projects/',
+  path: '/admin/projects/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AdminProjectsIdRoute = AdminProjectsIdRouteImport.update({
-  id: '/$id',
-  path: '/$id',
-  getParentRoute: () => AdminProjectsRoute,
+  id: '/admin/projects/$id',
+  path: '/admin/projects/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PartnerProjectsIndexRoute = PartnerProjectsIndexRouteImport.update({
+  id: '/partner/projects/',
+  path: '/partner/projects/',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const PartnerProjectsIdRoute = PartnerProjectsIdRouteImport.update({
-  id: '/$id',
-  path: '/$id',
-  getParentRoute: () => PartnerProjectsRoute,
+  id: '/partner/projects/$id',
+  path: '/partner/projects/$id',
+  getParentRoute: () => rootRouteImport,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
-  '/blog': typeof BlogRouteWithChildren
   '/contact': typeof ContactRoute
   '/forgot-password': typeof ForgotPasswordRoute
   '/login': typeof LoginRoute
@@ -212,7 +211,6 @@ export interface FileRoutesByFullPath {
   '/admin/audit-logs': typeof AdminAuditLogsRoute
   '/admin/categories': typeof AdminCategoriesRoute
   '/admin/partners': typeof AdminPartnersRoute
-  '/admin/projects': typeof AdminProjectsRouteWithChildren
   '/admin/roles': typeof AdminRolesRoute
   '/admin/settings': typeof AdminSettingsRoute
   '/admin/withdrawals': typeof AdminWithdrawalsRoute
@@ -220,20 +218,21 @@ export interface FileRoutesByFullPath {
   '/partner/earnings': typeof PartnerEarningsRoute
   '/partner/notifications': typeof PartnerNotificationsRoute
   '/partner/profile': typeof PartnerProfileRoute
-  '/partner/projects': typeof PartnerProjectsRouteWithChildren
   '/partner/submit-project': typeof PartnerSubmitProjectRoute
   '/partner/withdrawals': typeof PartnerWithdrawalsRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/admin/': typeof AdminIndexRoute
+  '/blog/': typeof BlogIndexRoute
   '/partner/': typeof PartnerIndexRoute
   '/services/': typeof ServicesIndexRoute
   '/admin/projects/$id': typeof AdminProjectsIdRoute
   '/partner/projects/$id': typeof PartnerProjectsIdRoute
+  '/admin/projects/': typeof AdminProjectsIndexRoute
+  '/partner/projects/': typeof PartnerProjectsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
-  '/blog': typeof BlogRouteWithChildren
   '/contact': typeof ContactRoute
   '/forgot-password': typeof ForgotPasswordRoute
   '/login': typeof LoginRoute
@@ -245,7 +244,6 @@ export interface FileRoutesByTo {
   '/admin/audit-logs': typeof AdminAuditLogsRoute
   '/admin/categories': typeof AdminCategoriesRoute
   '/admin/partners': typeof AdminPartnersRoute
-  '/admin/projects': typeof AdminProjectsRouteWithChildren
   '/admin/roles': typeof AdminRolesRoute
   '/admin/settings': typeof AdminSettingsRoute
   '/admin/withdrawals': typeof AdminWithdrawalsRoute
@@ -253,21 +251,22 @@ export interface FileRoutesByTo {
   '/partner/earnings': typeof PartnerEarningsRoute
   '/partner/notifications': typeof PartnerNotificationsRoute
   '/partner/profile': typeof PartnerProfileRoute
-  '/partner/projects': typeof PartnerProjectsRouteWithChildren
   '/partner/submit-project': typeof PartnerSubmitProjectRoute
   '/partner/withdrawals': typeof PartnerWithdrawalsRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/admin': typeof AdminIndexRoute
+  '/blog': typeof BlogIndexRoute
   '/partner': typeof PartnerIndexRoute
   '/services': typeof ServicesIndexRoute
   '/admin/projects/$id': typeof AdminProjectsIdRoute
   '/partner/projects/$id': typeof PartnerProjectsIdRoute
+  '/admin/projects': typeof AdminProjectsIndexRoute
+  '/partner/projects': typeof PartnerProjectsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
-  '/blog': typeof BlogRouteWithChildren
   '/contact': typeof ContactRoute
   '/forgot-password': typeof ForgotPasswordRoute
   '/login': typeof LoginRoute
@@ -279,7 +278,6 @@ export interface FileRoutesById {
   '/admin/audit-logs': typeof AdminAuditLogsRoute
   '/admin/categories': typeof AdminCategoriesRoute
   '/admin/partners': typeof AdminPartnersRoute
-  '/admin/projects': typeof AdminProjectsRouteWithChildren
   '/admin/roles': typeof AdminRolesRoute
   '/admin/settings': typeof AdminSettingsRoute
   '/admin/withdrawals': typeof AdminWithdrawalsRoute
@@ -287,22 +285,23 @@ export interface FileRoutesById {
   '/partner/earnings': typeof PartnerEarningsRoute
   '/partner/notifications': typeof PartnerNotificationsRoute
   '/partner/profile': typeof PartnerProfileRoute
-  '/partner/projects': typeof PartnerProjectsRouteWithChildren
   '/partner/submit-project': typeof PartnerSubmitProjectRoute
   '/partner/withdrawals': typeof PartnerWithdrawalsRoute
   '/services/$slug': typeof ServicesSlugRoute
   '/admin/': typeof AdminIndexRoute
+  '/blog/': typeof BlogIndexRoute
   '/partner/': typeof PartnerIndexRoute
   '/services/': typeof ServicesIndexRoute
   '/admin/projects/$id': typeof AdminProjectsIdRoute
   '/partner/projects/$id': typeof PartnerProjectsIdRoute
+  '/admin/projects/': typeof AdminProjectsIndexRoute
+  '/partner/projects/': typeof PartnerProjectsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
     | '/about'
-    | '/blog'
     | '/contact'
     | '/forgot-password'
     | '/login'
@@ -314,7 +313,6 @@ export interface FileRouteTypes {
     | '/admin/audit-logs'
     | '/admin/categories'
     | '/admin/partners'
-    | '/admin/projects'
     | '/admin/roles'
     | '/admin/settings'
     | '/admin/withdrawals'
@@ -322,20 +320,21 @@ export interface FileRouteTypes {
     | '/partner/earnings'
     | '/partner/notifications'
     | '/partner/profile'
-    | '/partner/projects'
     | '/partner/submit-project'
     | '/partner/withdrawals'
     | '/services/$slug'
     | '/admin/'
+    | '/blog/'
     | '/partner/'
     | '/services/'
     | '/admin/projects/$id'
     | '/partner/projects/$id'
+    | '/admin/projects/'
+    | '/partner/projects/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/about'
-    | '/blog'
     | '/contact'
     | '/forgot-password'
     | '/login'
@@ -347,7 +346,6 @@ export interface FileRouteTypes {
     | '/admin/audit-logs'
     | '/admin/categories'
     | '/admin/partners'
-    | '/admin/projects'
     | '/admin/roles'
     | '/admin/settings'
     | '/admin/withdrawals'
@@ -355,20 +353,21 @@ export interface FileRouteTypes {
     | '/partner/earnings'
     | '/partner/notifications'
     | '/partner/profile'
-    | '/partner/projects'
     | '/partner/submit-project'
     | '/partner/withdrawals'
     | '/services/$slug'
     | '/admin'
+    | '/blog'
     | '/partner'
     | '/services'
     | '/admin/projects/$id'
     | '/partner/projects/$id'
+    | '/admin/projects'
+    | '/partner/projects'
   id:
     | '__root__'
     | '/'
     | '/about'
-    | '/blog'
     | '/contact'
     | '/forgot-password'
     | '/login'
@@ -380,7 +379,6 @@ export interface FileRouteTypes {
     | '/admin/audit-logs'
     | '/admin/categories'
     | '/admin/partners'
-    | '/admin/projects'
     | '/admin/roles'
     | '/admin/settings'
     | '/admin/withdrawals'
@@ -388,21 +386,22 @@ export interface FileRouteTypes {
     | '/partner/earnings'
     | '/partner/notifications'
     | '/partner/profile'
-    | '/partner/projects'
     | '/partner/submit-project'
     | '/partner/withdrawals'
     | '/services/$slug'
     | '/admin/'
+    | '/blog/'
     | '/partner/'
     | '/services/'
     | '/admin/projects/$id'
     | '/partner/projects/$id'
+    | '/admin/projects/'
+    | '/partner/projects/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
-  BlogRoute: typeof BlogRouteWithChildren
   ContactRoute: typeof ContactRoute
   ForgotPasswordRoute: typeof ForgotPasswordRoute
   LoginRoute: typeof LoginRoute
@@ -414,20 +413,24 @@ export interface RootRouteChildren {
   AdminAuditLogsRoute: typeof AdminAuditLogsRoute
   AdminCategoriesRoute: typeof AdminCategoriesRoute
   AdminPartnersRoute: typeof AdminPartnersRoute
-  AdminProjectsRoute: typeof AdminProjectsRouteWithChildren
   AdminRolesRoute: typeof AdminRolesRoute
   AdminSettingsRoute: typeof AdminSettingsRoute
   AdminWithdrawalsRoute: typeof AdminWithdrawalsRoute
+  BlogSlugRoute: typeof BlogSlugRoute
   PartnerEarningsRoute: typeof PartnerEarningsRoute
   PartnerNotificationsRoute: typeof PartnerNotificationsRoute
   PartnerProfileRoute: typeof PartnerProfileRoute
-  PartnerProjectsRoute: typeof PartnerProjectsRouteWithChildren
   PartnerSubmitProjectRoute: typeof PartnerSubmitProjectRoute
   PartnerWithdrawalsRoute: typeof PartnerWithdrawalsRoute
   ServicesSlugRoute: typeof ServicesSlugRoute
   AdminIndexRoute: typeof AdminIndexRoute
+  BlogIndexRoute: typeof BlogIndexRoute
   PartnerIndexRoute: typeof PartnerIndexRoute
   ServicesIndexRoute: typeof ServicesIndexRoute
+  AdminProjectsIdRoute: typeof AdminProjectsIdRoute
+  PartnerProjectsIdRoute: typeof PartnerProjectsIdRoute
+  AdminProjectsIndexRoute: typeof AdminProjectsIndexRoute
+  PartnerProjectsIndexRoute: typeof PartnerProjectsIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -444,13 +447,6 @@ declare module '@tanstack/react-router' {
       path: '/about'
       fullPath: '/about'
       preLoaderRoute: typeof AboutRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/blog': {
-      id: '/blog'
-      path: '/blog'
-      fullPath: '/blog'
-      preLoaderRoute: typeof BlogRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contact': {
@@ -537,13 +533,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminPartnersRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/admin/projects': {
-      id: '/admin/projects'
-      path: '/admin/projects'
-      fullPath: '/admin/projects'
-      preLoaderRoute: typeof AdminProjectsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/admin/roles': {
       id: '/admin/roles'
       path: '/admin/roles'
@@ -565,12 +554,19 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminWithdrawalsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/blog/': {
+      id: '/blog/'
+      path: '/blog'
+      fullPath: '/blog/'
+      preLoaderRoute: typeof BlogIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/blog/$slug': {
       id: '/blog/$slug'
-      path: '/$slug'
+      path: '/blog/$slug'
       fullPath: '/blog/$slug'
       preLoaderRoute: typeof BlogSlugRouteImport
-      parentRoute: typeof BlogRoute
+      parentRoute: typeof rootRouteImport
     }
     '/partner/': {
       id: '/partner/'
@@ -598,13 +594,6 @@ declare module '@tanstack/react-router' {
       path: '/partner/profile'
       fullPath: '/partner/profile'
       preLoaderRoute: typeof PartnerProfileRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/partner/projects': {
-      id: '/partner/projects'
-      path: '/partner/projects'
-      fullPath: '/partner/projects'
-      preLoaderRoute: typeof PartnerProjectsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/partner/submit-project': {
@@ -635,61 +624,40 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin/projects/': {
+      id: '/admin/projects/'
+      path: '/admin/projects'
+      fullPath: '/admin/projects/'
+      preLoaderRoute: typeof AdminProjectsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/admin/projects/$id': {
       id: '/admin/projects/$id'
-      path: '/$id'
+      path: '/admin/projects/$id'
       fullPath: '/admin/projects/$id'
       preLoaderRoute: typeof AdminProjectsIdRouteImport
-      parentRoute: typeof AdminProjectsRoute
+      parentRoute: typeof rootRouteImport
+    }
+    '/partner/projects/': {
+      id: '/partner/projects/'
+      path: '/partner/projects'
+      fullPath: '/partner/projects/'
+      preLoaderRoute: typeof PartnerProjectsIndexRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/partner/projects/$id': {
       id: '/partner/projects/$id'
-      path: '/$id'
+      path: '/partner/projects/$id'
       fullPath: '/partner/projects/$id'
       preLoaderRoute: typeof PartnerProjectsIdRouteImport
-      parentRoute: typeof PartnerProjectsRoute
+      parentRoute: typeof rootRouteImport
     }
   }
 }
 
-interface BlogRouteChildren {
-  BlogSlugRoute: typeof BlogSlugRoute
-}
-
-const BlogRouteChildren: BlogRouteChildren = {
-  BlogSlugRoute: BlogSlugRoute,
-}
-
-const BlogRouteWithChildren = BlogRoute._addFileChildren(BlogRouteChildren)
-
-interface AdminProjectsRouteChildren {
-  AdminProjectsIdRoute: typeof AdminProjectsIdRoute
-}
-
-const AdminProjectsRouteChildren: AdminProjectsRouteChildren = {
-  AdminProjectsIdRoute: AdminProjectsIdRoute,
-}
-
-const AdminProjectsRouteWithChildren = AdminProjectsRoute._addFileChildren(
-  AdminProjectsRouteChildren,
-)
-
-interface PartnerProjectsRouteChildren {
-  PartnerProjectsIdRoute: typeof PartnerProjectsIdRoute
-}
-
-const PartnerProjectsRouteChildren: PartnerProjectsRouteChildren = {
-  PartnerProjectsIdRoute: PartnerProjectsIdRoute,
-}
-
-const PartnerProjectsRouteWithChildren = PartnerProjectsRoute._addFileChildren(
-  PartnerProjectsRouteChildren,
-)
-
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
-  BlogRoute: BlogRouteWithChildren,
   ContactRoute: ContactRoute,
   ForgotPasswordRoute: ForgotPasswordRoute,
   LoginRoute: LoginRoute,
@@ -701,20 +669,24 @@ const rootRouteChildren: RootRouteChildren = {
   AdminAuditLogsRoute: AdminAuditLogsRoute,
   AdminCategoriesRoute: AdminCategoriesRoute,
   AdminPartnersRoute: AdminPartnersRoute,
-  AdminProjectsRoute: AdminProjectsRouteWithChildren,
   AdminRolesRoute: AdminRolesRoute,
   AdminSettingsRoute: AdminSettingsRoute,
   AdminWithdrawalsRoute: AdminWithdrawalsRoute,
+  BlogSlugRoute: BlogSlugRoute,
   PartnerEarningsRoute: PartnerEarningsRoute,
   PartnerNotificationsRoute: PartnerNotificationsRoute,
   PartnerProfileRoute: PartnerProfileRoute,
-  PartnerProjectsRoute: PartnerProjectsRouteWithChildren,
   PartnerSubmitProjectRoute: PartnerSubmitProjectRoute,
   PartnerWithdrawalsRoute: PartnerWithdrawalsRoute,
   ServicesSlugRoute: ServicesSlugRoute,
   AdminIndexRoute: AdminIndexRoute,
+  BlogIndexRoute: BlogIndexRoute,
   PartnerIndexRoute: PartnerIndexRoute,
   ServicesIndexRoute: ServicesIndexRoute,
+  AdminProjectsIdRoute: AdminProjectsIdRoute,
+  PartnerProjectsIdRoute: PartnerProjectsIdRoute,
+  AdminProjectsIndexRoute: AdminProjectsIndexRoute,
+  PartnerProjectsIndexRoute: PartnerProjectsIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

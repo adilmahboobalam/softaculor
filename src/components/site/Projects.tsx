@@ -1,16 +1,22 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState, useRef, useCallback } from "react";
 import { ExternalLink, ChevronLeft, ChevronRight } from "lucide-react";
-import { projects } from "@/lib/site";
+import type { Project } from "@/lib/projects";
 import { cn } from "@/lib/utils";
 
-export function ProjectCard({ project }: { project: (typeof projects)[number] }) {
+/** Every project .webp (1200px wide) has a 480px copy next to it, named `<name>-480.webp`. */
+const projectSrcSet = (image: string) =>
+  image.endsWith(".webp") ? `${image.replace(".webp", "-480.webp")} 480w, ${image} 1200w` : undefined;
+
+export function ProjectCard({ project }: { project: Project }) {
   const p = project;
   return (
     <article className="reveal-edge group flex h-full flex-col overflow-hidden rounded-3xl border border-border bg-card transition-all duration-300 hover:-translate-y-1.5 hover:border-primary/40 hover:shadow-card">
       <div className="relative aspect-[16/10] overflow-hidden bg-muted">
         <img
           src={p.image}
+          srcSet={projectSrcSet(p.image)}
+          sizes="(min-width: 768px) 420px, 85vw"
           alt={`${p.title} — ${p.category} build by Softaculor`}
           loading="lazy"
           decoding="async"
@@ -63,7 +69,7 @@ export function ProjectCard({ project }: { project: (typeof projects)[number] })
   );
 }
 
-export function ProjectSlider({ items }: { items: typeof projects }) {
+export function ProjectSlider({ items }: { items: Project[] }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(true);
@@ -203,7 +209,7 @@ export function ProjectSlider({ items }: { items: typeof projects }) {
   );
 }
 
-export function ProjectGrid({ items }: { items: typeof projects }) {
+export function ProjectGrid({ items }: { items: Project[] }) {
   return (
     <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
       {items.map((p) => (
