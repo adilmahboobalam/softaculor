@@ -50,6 +50,9 @@ export type Service = {
   short: string;
   icon: LucideIcon;
   title: string;
+  /** Title and description for search results. */
+  seoTitle: string;
+  seoDescription: string;
   intro: string;
   summary: string;
   deliverables: string[];
@@ -65,6 +68,9 @@ export const services: Service[] = [
     short: "Websites designed for usability, performance, and conversions.",
     icon: Code2,
     title: "Websites built to perform and convert",
+    seoTitle: "Web Development Company in Lahore | Softaculor",
+    seoDescription:
+      "Web development in Lahore, Pakistan: business websites, landing pages, online stores and redesigns that load fast and work on every device.",
     intro:
       "From business websites to online stores, we design and develop fast, responsive sites that make your brand easy to trust and easy to contact.",
     summary: "Custom websites, landing pages, e-commerce and redesigns.",
@@ -86,6 +92,9 @@ export const services: Service[] = [
     short: "Technical optimization, search-intent research and content strategy.",
     icon: Search,
     title: "Search visibility built on solid foundations",
+    seoTitle: "SEO Services in Lahore, Pakistan | Softaculor",
+    seoDescription:
+      "SEO services in Lahore: technical audits, keyword research, on-page optimization, local SEO setup and clear monthly reports for growing businesses.",
     intro:
       "We improve how search engines crawl, understand and rank your website through technical fixes, keyword research and useful content.",
     summary: "Technical SEO, on-page optimization, keyword and content strategy.",
@@ -107,6 +116,9 @@ export const services: Service[] = [
     short: "Visual identity, marketing creatives and brand-consistent design.",
     icon: Palette,
     title: "Design that makes your brand memorable",
+    seoTitle: "Graphic & Logo Design Services in Lahore | Softaculor",
+    seoDescription:
+      "Graphic design in Lahore, Pakistan: logos, brand identity, social media creatives, brochures and print, delivered as ready-to-use files.",
     intro:
       "Logos, brand identities, social media creatives and marketing materials designed with purpose and consistency.",
     summary: "Logos, brand identity, social creatives and print.",
@@ -128,6 +140,9 @@ export const services: Service[] = [
     short: "Facebook and Instagram campaigns aimed at the right audiences.",
     icon: Megaphone,
     title: "Facebook & Instagram ads with a clear objective",
+    seoTitle: "Facebook & Instagram Ads Agency in Lahore | Softaculor",
+    seoDescription:
+      "Meta ads management in Lahore: campaign strategy, audience research, tracking setup, ad creative and reporting for Facebook and Instagram.",
     intro:
       "We plan, launch and optimize Meta campaigns around your business goals, from awareness to leads and sales.",
     summary: "Campaign strategy, setup, creatives and optimization.",
@@ -148,6 +163,7 @@ export const services: Service[] = [
 export const getService = (slug: string) => services.find((s) => s.slug === slug);
 
 export const faqs = [
+  { q: "Where is Softaculor based?", a: "We are based in Lahore, Pakistan, and work with clients in Lahore, across Pakistan and worldwide. You can call or WhatsApp us Monday to Saturday, 9am to 8pm." },
   { q: "What services does Softaculor provide?", a: "We focus on four areas: web development, SEO, graphic design & branding, and Meta (Facebook & Instagram) ads management." },
   { q: "How does the website development process work?", a: "We follow four steps — discover, strategize, create and improve — with clear check-ins at every stage." },
   { q: "Can you redesign an existing website?", a: "Yes. We audit your current site and rebuild it with better design, speed and structure." },

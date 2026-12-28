@@ -73,6 +73,13 @@ export const faqPage = (items: { q: string; a: string }[]) => ({
 
 export const organizationRef = { "@id": ORG_ID };
 
+/** Lahore first: it is the city the agency wants to be found in. */
+export const areaServed = [
+  { "@type": "City", name: "Lahore" },
+  { "@type": "Country", name: "Pakistan" },
+  "Worldwide",
+];
+
 /** Site-wide structured data, printed once by the root route. */
 export const siteJsonLd = jsonLdScript({
   "@graph": [
@@ -84,13 +91,18 @@ export const siteJsonLd = jsonLdScript({
       logo: absoluteUrl("/logo.png"),
       image: absoluteUrl(DEFAULT_IMAGE),
       description:
-        "Digital agency offering web development, SEO, graphic design and Meta ads management.",
+        "Software house and digital agency in Lahore, Pakistan offering web development, SEO, graphic design and Meta ads management.",
       slogan: "Ideas • Code • Solutions",
       telephone: contactInfo.phoneInternational,
       email: contactInfo.email,
-      address: { "@type": "PostalAddress", addressLocality: "Lahore", addressCountry: "PK" },
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Lahore",
+        addressRegion: "Punjab",
+        addressCountry: "PK",
+      },
       openingHours: "Mo-Sa 09:00-20:00",
-      areaServed: "Worldwide",
+      areaServed,
       sameAs: socialLinks.map((s) => s.href),
     },
     {

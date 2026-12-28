@@ -21,7 +21,8 @@ export const Route = createFileRoute("/blog/$slug")({
     const path = `/blog/${post.slug}`;
     const published = new Date(`${post.date} UTC`).toISOString().slice(0, 10);
     return seo({
-      title: `${post.title} — Softaculor`,
+      // Google cuts long titles, so the name is only added where it fits.
+      title: post.title.length > 50 ? post.title : `${post.title} — Softaculor`,
       description: post.excerpt,
       path,
       image: post.image,

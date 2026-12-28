@@ -2,7 +2,7 @@ import { createFileRoute, notFound, Link } from "@tanstack/react-router";
 import { ArrowRight, Check, Palette } from "lucide-react";
 import { getService } from "@/lib/site";
 import { graphicDesigns, designThumb } from "@/lib/graphicDesigns";
-import { breadcrumbs, faqPage, organizationRef, seo } from "@/lib/seo";
+import { areaServed, breadcrumbs, faqPage, organizationRef, seo } from "@/lib/seo";
 import { PageHero, ButtonLink, SectionHead, FaqList, CtaBand } from "@/components/site/Layout";
 
 export const Route = createFileRoute("/services/$slug")({
@@ -16,8 +16,8 @@ export const Route = createFileRoute("/services/$slug")({
     if (!s) return {};
     const path = `/services/${s.slug}`;
     return seo({
-      title: `${s.name} Services — Softaculor`,
-      description: s.intro,
+      title: s.seoTitle,
+      description: s.seoDescription,
       path,
       jsonLd: [
         {
@@ -25,7 +25,7 @@ export const Route = createFileRoute("/services/$slug")({
           name: s.name,
           serviceType: s.name,
           description: s.intro,
-          areaServed: "Worldwide",
+          areaServed,
           provider: organizationRef,
         },
         faqPage(s.faqs),
@@ -41,7 +41,7 @@ function ServicePage() {
   const s = getService(slug)!;
   return (
     <>
-      <PageHero eyebrow={s.name} title={s.title} intro={s.intro}>
+      <PageHero eyebrow={`${s.name} in Lahore, Pakistan`} title={s.title} intro={s.intro}>
         <div className="mt-9"><ButtonLink to="/contact">Get a Quote <ArrowRight className="size-4" /></ButtonLink></div>
       </PageHero>
       <section className="container-x grid gap-12 py-24 lg:grid-cols-2">

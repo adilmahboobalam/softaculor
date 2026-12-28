@@ -17,7 +17,7 @@ export const Route = createFileRoute("/about")({
 function About() {
   return (
     <>
-      <PageHero eyebrow="About us" title="Ideas. Code. Solutions." intro="Softaculor is a digital agency helping businesses establish their online presence, strengthen their brand and reach the right customers." />
+      <PageHero eyebrow="About us" title="Ideas. Code. Solutions." intro="Softaculor is a software house and digital agency in Lahore, Pakistan, helping businesses establish their online presence, strengthen their brand and reach the right customers." />
       <section className="container-x grid gap-12 py-24 lg:grid-cols-2">
         <SectionHead eyebrow="Our mission" title="Make digital growth clear and achievable." />
         <div className="space-y-5 text-lg text-muted-foreground">

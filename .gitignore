@@ -36,3 +36,6 @@ dist-ssr
 
 # Temporary project image imports
 .tmp/
+
+# SEO assistant output
+seo-report.md

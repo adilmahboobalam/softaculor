@@ -18,9 +18,9 @@ import { cn } from "@/lib/utils";
 export const Route = createFileRoute("/")({
   head: () =>
     seo({
-      title: "Softaculor — Web Development, SEO, Design & Meta Ads Agency",
+      title: "Software House & Digital Agency in Lahore | Softaculor",
       description:
-        "Softaculor builds high-performing websites, improves search visibility, creates brand design and runs Facebook & Instagram ads for growing businesses.",
+        "Softaculor is a software house and digital agency in Lahore, Pakistan. We build websites and online stores, and run SEO, brand design and Meta ads.",
       path: "/",
       jsonLd: [faqPage(faqs)],
     }),
@@ -145,7 +145,7 @@ function Home() {
             </span>
           </h1>
           <p className="mx-auto mt-6 max-w-2xl animate-rise text-base sm:text-lg md:text-xl text-navy-muted leading-relaxed">
-            Softaculor helps ambitious businesses build powerful websites, strengthen their online visibility, create memorable brand experiences, and reach the right customers through strategic digital advertising.
+            Softaculor is a software house and digital agency in Lahore, Pakistan. We help ambitious businesses build powerful websites, strengthen their online visibility, create memorable brand experiences, and reach the right customers through strategic digital advertising.
           </p>
           <div className="mt-8 sm:mt-10 flex flex-wrap justify-center gap-4">
             <ButtonLink to="/contact">Start Your Project <ArrowRight className="size-4" /></ButtonLink>

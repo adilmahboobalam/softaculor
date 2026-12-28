@@ -24,10 +24,10 @@ export const Route = createFileRoute("/portfolio")({
   },
   head: ({ loaderData }) =>
     seo({
-      title: "Portfolio: Websites & Graphic Design Work — Softaculor",
+      title: "Website & Graphic Design Portfolio, Lahore | Softaculor",
       description: loaderData
-        ? `Explore Softaculor's portfolio of ${loaderData.websites} websites and ${loaderData.designs} graphic designs: logos, social media ads, packaging and digital creatives.`
-        : "Explore Softaculor's portfolio of websites, logos, social media ads and packaging.",
+        ? `Explore ${loaderData.websites} websites and ${loaderData.designs} graphic designs by Softaculor in Lahore, Pakistan: logos, social media ads, packaging and more.`
+        : "Explore websites, logos, social media ads and packaging by Softaculor in Lahore, Pakistan.",
       path: "/portfolio",
       jsonLd: [breadcrumbs([["Home", "/"], ["Portfolio", "/portfolio"]])],
     }),
@@ -75,7 +75,7 @@ function PortfolioPage() {
       <PageHero
         eyebrow="Our Complete Showcase"
         title={`${projects.length} Websites. ${graphicDesigns.length} Brand Creatives.`}
-        intro={`Explore ${projects.length} websites across business, retail and digital platforms, alongside ${graphicDesigns.length} brand designs, logos, social media campaigns and packaging creatives.`}
+        intro={`Explore our work from Lahore: ${projects.length} websites across business, retail and digital platforms, alongside ${graphicDesigns.length} brand designs, logos, social media campaigns and packaging creatives.`}
       >
         <div className="mt-12 grid grid-cols-2 gap-4 border-t border-white/10 pt-8 sm:grid-cols-3">
           {stats.map((s) => (

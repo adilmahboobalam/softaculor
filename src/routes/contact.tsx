@@ -10,7 +10,7 @@ import { toast } from "sonner";
 export const Route = createFileRoute("/contact")({
   head: () =>
     seo({
-      title: "Contact Softaculor — Get a Custom Project Quote",
+      title: "Contact Softaculor in Lahore | Get a Project Quote",
       description:
         "Contact Softaculor in Lahore, Pakistan. Call 0301 9736269, message us on WhatsApp or email softaculor@gmail.com for a custom project quote.",
       path: "/contact",

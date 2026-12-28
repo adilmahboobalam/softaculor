@@ -7,9 +7,9 @@ import { breadcrumbs, seo } from "@/lib/seo";
 export const Route = createFileRoute("/services/")({
   head: () =>
     seo({
-      title: "Web Development, SEO, Design & Ads Services — Softaculor",
+      title: "Web Development, SEO, Design & Ads in Lahore | Softaculor",
       description:
-        "Explore Softaculor's four services: web development, SEO, graphic design and Meta ads management, delivered by one team with a shared strategy.",
+        "Explore Softaculor's services in Lahore, Pakistan: web development, SEO, graphic design and Meta ads management, delivered by one team.",
       path: "/services",
       jsonLd: [breadcrumbs([["Home", "/"], ["Services", "/services"]])],
     }),
@@ -19,7 +19,7 @@ export const Route = createFileRoute("/services/")({
 function ServicesPage() {
   return (
     <>
-      <PageHero eyebrow="Services" title="Everything you need to grow online" intro="Four focused services, delivered by one team with a shared strategy." />
+      <PageHero eyebrow="Services" title="Everything you need to grow online" intro="Four focused services, delivered by one team in Lahore with a shared strategy." />
       <section className="container-x py-24">
         <div className="grid gap-6 md:grid-cols-2">
           {services.map((s, i) => (

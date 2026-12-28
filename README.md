@@ -24,5 +24,11 @@ npm run dev
 | `npm run build` | Production build |
 | `npm test` | Tests |
 | `npm run lint` | Lint |
+| `npm run seo` | Check the live site's SEO and write `seo-report.md` |
+| `npm run seo -- --url http://localhost:8080` | Check a local server instead |
+| `npm run seo -- --ai` | Also ask a small local model for better titles and descriptions |
+
+The `--ai` option needs [Ollama](https://ollama.com) running with the model from `SEO_MODEL`
+(default `llama3.2:3b`). It only suggests wording; it never edits the site.
 
 When you add a public page or blog post, add it to `public/sitemap.xml` (a test checks this).
