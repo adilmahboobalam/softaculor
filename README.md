@@ -32,3 +32,14 @@ The `--ai` option needs [Ollama](https://ollama.com) running with the model from
 (default `llama3.2:3b`). It only suggests wording; it never edits the site.
 
 When you add a public page or blog post, add it to `public/sitemap.xml` (a test checks this).
+
+## Website assistant
+
+A chat button on the public pages. It answers questions from the services and FAQs in
+`src/lib/site.ts` and turns a chat into an enquiry, which the visitor checks before it is sent.
+Prices, promises and outside links are blocked in `src/server/assistant.ts`.
+
+It is off unless `VITE_ASSISTANT_ENABLED=true` when the site is built. It also needs
+`ASSISTANT_API_URL`, `ASSISTANT_MODEL` and, for a hosted service, `ASSISTANT_API_KEY`.
+Never put the key in a `VITE_` setting: those are visible to visitors. Set a spending limit
+at the model service, because the site's own limit is counted per server instance.

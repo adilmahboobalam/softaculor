@@ -66,7 +66,10 @@ export async function suggest(page: PageFacts, issues: Issue[]): Promise<Suggest
     `Problems: ${issues.map((i) => i.message).join(" ")}`,
     `Page text: ${page.text.slice(0, 2500)}`,
     "Write one title of 40 to 60 characters that ends with '| Softaculor', and one description of 120 to 155 characters.",
-    isLocalPage(page.path) ? "Mention Lahore once in each." : "",
+    "Start the title with what the page offers, in the words people search for. No slogans.",
+    isLocalPage(page.path)
+      ? 'Mention Lahore once in each. Example title: "Mobile App Development in Lahore | Softaculor".'
+      : "",
   ].join("\n");
   let feedback = "";
   for (let attempt = 0; attempt < 3; attempt++) {

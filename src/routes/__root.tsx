@@ -19,6 +19,11 @@ import { useReveal } from "../components/site/useReveal";
 import { useRouterState } from "@tanstack/react-router";
 
 const PortalProviders = lazy(() => import("../components/portal/PortalProviders"));
+// Off until a model service is set up; see "Website assistant" in the README.
+const Assistant =
+  import.meta.env["VITE_ASSISTANT_ENABLED"] === "true"
+    ? lazy(() => import("../components/site/Assistant"))
+    : null;
 
 function NotFoundComponent() {
   return (
@@ -155,6 +160,11 @@ function RootComponent() {
         </Suspense>
       ) : (
         page
+      )}
+      {Assistant && !isPortalPath(pathname) && (
+        <Suspense fallback={null}>
+          <Assistant />
+        </Suspense>
       )}
     </QueryClientProvider>
   );

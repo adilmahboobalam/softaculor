@@ -26,6 +26,7 @@ import { Route as AdminPartnersRouteImport } from './routes/admin.partners'
 import { Route as AdminRolesRouteImport } from './routes/admin.roles'
 import { Route as AdminSettingsRouteImport } from './routes/admin.settings'
 import { Route as AdminWithdrawalsRouteImport } from './routes/admin.withdrawals'
+import { Route as ApiAssistantRouteImport } from './routes/api.assistant'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 import { Route as PartnerIndexRouteImport } from './routes/partner.index'
@@ -126,6 +127,11 @@ const AdminWithdrawalsRoute = AdminWithdrawalsRouteImport.update({
   path: '/admin/withdrawals',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiAssistantRoute = ApiAssistantRouteImport.update({
+  id: '/api/assistant',
+  path: '/api/assistant',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BlogIndexRoute = BlogIndexRouteImport.update({
   id: '/blog/',
   path: '/blog/',
@@ -214,6 +220,7 @@ export interface FileRoutesByFullPath {
   '/admin/roles': typeof AdminRolesRoute
   '/admin/settings': typeof AdminSettingsRoute
   '/admin/withdrawals': typeof AdminWithdrawalsRoute
+  '/api/assistant': typeof ApiAssistantRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/partner/earnings': typeof PartnerEarningsRoute
   '/partner/notifications': typeof PartnerNotificationsRoute
@@ -247,6 +254,7 @@ export interface FileRoutesByTo {
   '/admin/roles': typeof AdminRolesRoute
   '/admin/settings': typeof AdminSettingsRoute
   '/admin/withdrawals': typeof AdminWithdrawalsRoute
+  '/api/assistant': typeof ApiAssistantRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/partner/earnings': typeof PartnerEarningsRoute
   '/partner/notifications': typeof PartnerNotificationsRoute
@@ -281,6 +289,7 @@ export interface FileRoutesById {
   '/admin/roles': typeof AdminRolesRoute
   '/admin/settings': typeof AdminSettingsRoute
   '/admin/withdrawals': typeof AdminWithdrawalsRoute
+  '/api/assistant': typeof ApiAssistantRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/partner/earnings': typeof PartnerEarningsRoute
   '/partner/notifications': typeof PartnerNotificationsRoute
@@ -316,6 +325,7 @@ export interface FileRouteTypes {
     | '/admin/roles'
     | '/admin/settings'
     | '/admin/withdrawals'
+    | '/api/assistant'
     | '/blog/$slug'
     | '/partner/earnings'
     | '/partner/notifications'
@@ -349,6 +359,7 @@ export interface FileRouteTypes {
     | '/admin/roles'
     | '/admin/settings'
     | '/admin/withdrawals'
+    | '/api/assistant'
     | '/blog/$slug'
     | '/partner/earnings'
     | '/partner/notifications'
@@ -382,6 +393,7 @@ export interface FileRouteTypes {
     | '/admin/roles'
     | '/admin/settings'
     | '/admin/withdrawals'
+    | '/api/assistant'
     | '/blog/$slug'
     | '/partner/earnings'
     | '/partner/notifications'
@@ -416,6 +428,7 @@ export interface RootRouteChildren {
   AdminRolesRoute: typeof AdminRolesRoute
   AdminSettingsRoute: typeof AdminSettingsRoute
   AdminWithdrawalsRoute: typeof AdminWithdrawalsRoute
+  ApiAssistantRoute: typeof ApiAssistantRoute
   BlogSlugRoute: typeof BlogSlugRoute
   PartnerEarningsRoute: typeof PartnerEarningsRoute
   PartnerNotificationsRoute: typeof PartnerNotificationsRoute
@@ -554,6 +567,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminWithdrawalsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/assistant': {
+      id: '/api/assistant'
+      path: '/api/assistant'
+      fullPath: '/api/assistant'
+      preLoaderRoute: typeof ApiAssistantRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/blog/': {
       id: '/blog/'
       path: '/blog'
@@ -672,6 +692,7 @@ const rootRouteChildren: RootRouteChildren = {
   AdminRolesRoute: AdminRolesRoute,
   AdminSettingsRoute: AdminSettingsRoute,
   AdminWithdrawalsRoute: AdminWithdrawalsRoute,
+  ApiAssistantRoute: ApiAssistantRoute,
   BlogSlugRoute: BlogSlugRoute,
   PartnerEarningsRoute: PartnerEarningsRoute,
   PartnerNotificationsRoute: PartnerNotificationsRoute,
