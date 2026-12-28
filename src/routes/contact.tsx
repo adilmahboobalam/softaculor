@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { CheckCircle2, Phone, Mail, MapPin, MessageSquare, ArrowRight, Loader2, AlertCircle, Send } from "lucide-react";
+import { sendEnquiry } from "@/lib/enquiry";
 import { services, contactInfo } from "@/lib/site";
 import { PageHero } from "@/components/site/Layout";
 import { Toaster } from "@/components/ui/sonner";
@@ -47,36 +48,11 @@ function Contact() {
     const service = String(formData.get("service") || "").trim();
     const message = String(formData.get("message") || "").trim();
 
-    const payload = {
-      name,
-      email,
-      phone: phone || "Not provided",
-      service,
-      message,
-      _subject: `New Project Enquiry: ${service} from ${name}`,
-      _template: "table",
-      _captcha: "false",
-    };
-
     try {
-      const response = await fetch(`https://formsubmit.co/ajax/${contactInfo.email}`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify(payload),
-      });
-
-      const result = await response.json().catch(() => null);
-
-      if (response.ok && (!result || result.success === "true" || result.success === true || result.message)) {
-        setSent(true);
-        form.reset();
-        toast.success(`Enquiry sent directly to ${contactInfo.email}!`);
-      } else {
-        throw new Error(result?.message || "Failed to deliver message. Please try again.");
-      }
+      await sendEnquiry({ name, email, phone, service, message });
+      setSent(true);
+      form.reset();
+      toast.success(`Enquiry sent directly to ${contactInfo.email}!`);
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : "Network error. Please try again or reach out directly.";
       setErrorMessage(msg);
